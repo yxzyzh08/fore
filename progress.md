@@ -3,7 +3,7 @@ title: Forge 项目进度
 current_stage: release-gate
 current_release: 0.1
 status: active
-last_updated: "2026-05-01T12:29"
+last_updated: "2026-05-01T13:18"
 ---
 
 ## 0.1 当前状态
@@ -26,7 +26,14 @@ last_updated: "2026-05-01T12:29"
 ## 0.1 下一步
 
 1. 0.1 release gate 可签出；如需正式发布，执行人工 sign-off / tag / release note 发布流程。
-2. 如需进入 0.2，优先拆分 OpenClaw Adapter prototype 或 Runtime Result Ingestion sample。
+2. 0.2 已创建 scope confirmation 草案；等待 human 确认 primary slice。
+
+## 0.2 当前状态
+
+| 阶段 | 状态 | 关键产物 |
+|------|------|----------|
+| Scope confirmation | awaiting-human-scope-confirmation | `docs/releases/0.2/` 已创建 draft release package；`scope/options.md` 推荐 Option A：Runtime Result Ingestion Sample |
+| 0.1 自举操作手册 | completed | `docs/runbooks/forge-0.1-self-bootstrap.md` 已说明 0.1 日常自举开发、validation、projection、review、progress 和 git discipline |
 
 ## 最新验证 / 评审
 
@@ -41,6 +48,7 @@ last_updated: "2026-05-01T12:29"
 - Canonical validation review：`docs/reviews/release/0.1-canonical-validation/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
 - Hermes projection review：`docs/reviews/release/0.1-hermes-projection/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
 - Release-gate sweep review：`docs/reviews/release/0.1-release-gate/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
+- 0.2 scope draft review：`docs/reviews/release/0.2-scope-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
 
 ---
 
