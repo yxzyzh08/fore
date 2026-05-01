@@ -15,7 +15,7 @@
   "sources": [
     {
       "path": "lifeforms/software-rd/lifeform.yaml",
-      "checksum": "sha256:0e2aa3eb4664b41dc022f9abbc789630e3258453cb0aa9142c2a6f3193dc803c"
+      "checksum": "sha256:69c7c2c7fdc9f5318999122d7e6eb4cffce3b56e84666d9e8cbe733bdf94f7e5"
     },
     {
       "path": "workspaces/software/forge/workspace.yaml",
@@ -32,6 +32,6 @@
     "version": "0.1.0"
   },
   "drift": {
-    "baseline_hash": "sha256:0188ab3611c4496e330b42dea0edaaba03e4b14dbf22ea20a0cc47aca3ca814f"
+    "baseline_hash": "sha256:bf40793fffe684aaa591ea6d28123fdf02b96051032f72a3ef0c24fe917900f5"
   }
 }

@@ -38,6 +38,17 @@ class CanonicalValidationTests(unittest.TestCase):
         self.assertTrue(result.ok, result.format())
         self.assertIn("Canonical asset validation passed", result.format())
 
+    def test_software_rd_learning_policy_requires_approval_gate(self) -> None:
+        lifeform = load_yaml(ROOT / "lifeforms/software-rd/lifeform.yaml")
+        policy = lifeform["learning_policy"]
+
+        self.assertEqual("RunRecord", policy["record_type"])
+        self.assertEqual("per_project_session", policy["workspace_memory_scope"])
+        self.assertEqual("proposal_disposition", policy["workspace_memory_promotion_gate"])
+        self.assertTrue(policy["lifeform_memory_requires_human_approval"])
+        self.assertTrue(policy["skill_or_template_evolution_requires_proposal"])
+        self.assertEqual("append_only_with_evidence", policy["memory_update_mode"])
+
     def test_missing_lifeform_returns_structured_error(self) -> None:
         result = validate_canonical_assets("missing-lifeform", "forge", root=ROOT)
 

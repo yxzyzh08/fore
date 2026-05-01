@@ -32,8 +32,12 @@
    - Disposition：0.3 不需要。Factory Architect 仍是 Forge control-plane 设计角色；如未来产品化为独立 Lifeform，进入 carryover。
 
 3. Design session 的运行结果是否要形成 `RunRecord`？
-   - 建议：0.3 至少说明如何衔接 0.2；不必实现 full result store。
+   - Disposition：0.3 不实现 full result store；但 `Learning Memory Gate` 已说明 design-session / runtime result 只能通过 `RunRecord` + proposal / disposition 进入长期资产。
+
+4. Learning / memory gate 如何处理？
+   - Disposition：已采用 `proposal_disposition` 默认策略；`workspace_session` memory 可 append-only with evidence，workspace / lifeform / SkillSpec / template / cross-workspace memory 必须 proposal/disposition。
+   - Evidence：`docs/concepts/learning-memory-gate.md`、`lifeforms/software-rd/lifeform.yaml`、`tests/test_runtime_result_ingestion.py`。
 
 ## Implementation Gate
 
-implementation 前必须先关闭第一个 sample Lifeform 选择问题。其他 resolved items 应在 requirements review disposition 中确认并回写 relevant docs。
+implementation entry blocker 已关闭：sample Lifeform、runtime surface、owned-project authority、mandatory gate 与 learning/memory gate 均已确认。后续只保留 optional / carryover 项。

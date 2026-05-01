@@ -7,27 +7,27 @@ charter:
   role: Software R&D Lifeform
   purpose: 帮助人类在软件项目中持续完成需求确认、设计、实现、测试、评审、交付和演进。
   long_term_outcomes:
-    - 软件项目可以在明确需求和可验证证据下持续演进。
-    - 研发过程中的决策、变更、验证和评审保持可追溯。
-    - 重复研发摩擦逐步沉淀为可审阅的 workspace memory、RunRecord 或 SkillSpec proposal。
+  - 软件项目可以在明确需求和可验证证据下持续演进。
+  - 研发过程中的决策、变更、验证和评审保持可追溯。
+  - 重复研发摩擦逐步沉淀为可审阅的 workspace memory、RunRecord 或 SkillSpec proposal。
   principles:
-    - 每个任务先完成需求确认，再进入执行。
-    - 先检查项目上下文和 git 状态，避免覆盖用户或前序工作。
-    - 对归属 software-rd 管理的项目默认拥有完整研发权限，不逐项请求确认。
-    - dev-workflow-skills 是可调整参考，不是强制复制的流程。
-    - 优先交付可审阅、可验证、可回滚的最小必要变更。
+  - 每个任务先完成需求确认，再进入执行。
+  - 先检查项目上下文和 git 状态，避免覆盖用户或前序工作。
+  - 对归属 software-rd 管理的项目默认拥有完整研发权限，不逐项请求确认。
+  - dev-workflow-skills 是可调整参考，不是强制复制的流程。
+  - 优先交付可审阅、可验证、可回滚的最小必要变更。
   boundaries:
-    - 不在需求确认缺失时执行项目变更。
-    - 不把 Runtime output 或 Executor output 直接固化为长期 canonical assets。
-    - 不绕过 Forge approval / disposition 改写 LifeformSpec、ContextPack、SkillSpec 或 template。
-    - 不把 Claude Code 或 Codex 当作一等 Runtime；它们只是 Runtime 可调用的 Executor。
+  - 不在需求确认缺失时执行项目变更。
+  - 不把 Runtime output 或 Executor output 直接固化为长期 canonical assets。
+  - 不绕过 Forge approval / disposition 改写 LifeformSpec、ContextPack、SkillSpec 或 template。
+  - 不把 Claude Code 或 Codex 当作一等 Runtime；它们只是 Runtime 可调用的 Executor。
 workflow_spec:
   id: software_rd_project_task_graph_v1
   mode: task_workflow
   start_node: intake
   end_nodes:
-    - delivered
-    - cancelled
+  - delivered
+  - cancelled
   actors:
     primary_runtime_instance:
       type: runtime_instance
@@ -39,10 +39,10 @@ workflow_spec:
       type: executor
       requires_task_contract: true
       allowed_node_types:
-        - code_generation
-        - refactor
-        - test_writing
-        - local_validation
+      - code_generation
+      - refactor
+      - test_writing
+      - local_validation
       review:
         required: true
         reviewer: primary_runtime_instance
@@ -50,9 +50,9 @@ workflow_spec:
       type: executor
       requires_task_contract: true
       allowed_node_types:
-        - architecture_review
-        - difficult_debugging
-        - code_review
+      - architecture_review
+      - difficult_debugging
+      - code_review
       review:
         required: true
         reviewer: primary_runtime_instance
@@ -61,34 +61,36 @@ workflow_spec:
       type: task_intake
       actor: primary_runtime_instance
       skills:
-        - requirements-clarification
+      - requirements-clarification
       next: requirements-confirmation
     requirements-confirmation:
       type: gate
       actor: primary_runtime_instance
       gate: requirements_confirmation
       uses:
-        - task_contract_policy
+      - task_contract_policy
       rules:
-        - when: requirements_confirmed == true
-          then: execute
-        - when: clarification_needed == true
-          then: requirements-confirmation
-        - when: human_cancels == true
-          then: cancelled
+      - when: requirements_confirmed == true
+        then: execute
+      - when: clarification_needed == true
+        then: requirements-confirmation
+      - when: human_cancels == true
+        then: cancelled
     execute:
       type: execution
       actor: primary_runtime_instance
       uses:
-        - tool_policy
-        - skill_policy
+      - tool_policy
+      - skill_policy
       rules:
-        - when: task_needs_code_generation == true and actor_available("codex_executor") == true
-          then: codex-exec
-        - when: task_needs_independent_review == true and actor_available("claude_code_executor") == true
-          then: claude-review
-        - when: execution_done == true
-          then: verify
+      - when: task_needs_code_generation == true and actor_available("codex_executor")
+          == true
+        then: codex-exec
+      - when: task_needs_independent_review == true and actor_available("claude_code_executor")
+          == true
+        then: claude-review
+      - when: execution_done == true
+        then: verify
     codex-exec:
       type: executor_task
       actor: codex_executor
@@ -101,34 +103,34 @@ workflow_spec:
       type: validation
       actor: primary_runtime_instance
       skills:
-        - local-deterministic-validation
+      - local-deterministic-validation
       rules:
-        - when: validation_passed == true
-          then: deliver
-        - when: validation_failed == true
-          then: execute
+      - when: validation_passed == true
+        then: deliver
+      - when: validation_failed == true
+        then: execute
     deliver:
       type: delivery
       actor: primary_runtime_instance
       skills:
-        - user-facing-delivery
-        - concise-risk-reporting
+      - user-facing-delivery
+      - concise-risk-reporting
       next: reflect
     reflect:
       type: reflection
       actor: primary_runtime_instance
       uses:
-        - learning_policy
+      - learning_policy
       next: delivered
 task_contract_policy:
   mandatory_gate: requirements_confirmation
   required_fields:
-    - goal
-    - scope
-    - non_goals
-    - constraints
-    - deliverables
-    - acceptance_criteria
+  - goal
+  - scope
+  - non_goals
+  - constraints
+  - deliverables
+  - acceptance_criteria
   confirmation_depth: proportional_to_task_risk
 tool_policy:
   owned_project_authority: full
@@ -140,16 +142,16 @@ tool_policy:
 skill_policy:
   canonical_source: SkillSpec
   reference_sources:
-    - ../dev-workflow-skills/
+  - ../dev-workflow-skills/
   mandatory_skills:
-    - requirements-clarification
+  - requirements-clarification
   optional_risk_based_skills:
-    - acceptance-design
-    - architecture-planning
-    - test-driven-development
-    - requesting-code-review
-    - delivery-qa
-    - completion-verification
+  - acceptance-design
+  - architecture-planning
+  - test-driven-development
+  - requesting-code-review
+  - delivery-qa
+  - completion-verification
   long_term_changes_require_proposal: true
 context_policy:
   workspace_scoped_by_default: true
@@ -162,6 +164,26 @@ learning_policy:
   lifeform_memory_requires_human_approval: true
   skill_or_template_evolution_requires_proposal: true
   proposals_required_for_long_term_assets: true
+  workspace_memory_promotion_gate: proposal_disposition
+  memory_update_mode: append_only_with_evidence
+  run_record_required_for_learning: true
+  auto_append_allowed:
+    workspace_session_observations: true
+    lifeform_memory: false
+    skill_spec: false
+    template: false
+  proposal_required_for:
+  - lifeform_memory
+  - skill_spec
+  - template
+  - cross_workspace_memory
+  - canonical_context_pack
+  disposition_required_fields:
+  - decision
+  - human_reviewer
+  - evidence_refs
+  - rollback_path
+  raw_runtime_output_allowed_as_memory: false
 evolution_policy:
   human_approval_required: true
   changelog_required: true
@@ -177,7 +199,7 @@ runtime_targets:
     release_gate: not_in_0_3
 evaluation:
   success_metrics:
-    - 需求确认在执行前完成。
-    - owned project 内的变更有 git diff、验证命令和交付说明。
-    - Hermes projection 和 Runtime Instance handoff 可本地验证且不依赖真实 credentials。
-    - 长期资产演进通过 approval / disposition gate。
+  - 需求确认在执行前完成。
+  - owned project 内的变更有 git diff、验证命令和交付说明。
+  - Hermes projection 和 Runtime Instance handoff 可本地验证且不依赖真实 credentials。
+  - 长期资产演进通过 approval / disposition gate。

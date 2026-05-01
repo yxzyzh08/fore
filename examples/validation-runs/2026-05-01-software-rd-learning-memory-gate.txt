@@ -1,0 +1,28 @@
+software-rd learning/memory gate validation
+timestamp=2026-05-01T09:48:11Z
+gate=proposal_disposition
+workspace_session_memory=append_only_with_evidence
+long_term_assets=require_human_disposition
+
+$ python3 -m unittest tests.test_canonical_validation.CanonicalValidationTests.test_software_rd_learning_policy_requires_approval_gate tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_learning_memory_proposal_must_declare_memory_scope_and_gate -v
+test_software_rd_learning_policy_requires_approval_gate (tests.test_canonical_validation.CanonicalValidationTests.test_software_rd_learning_policy_requires_approval_gate) ... ok
+test_learning_memory_proposal_must_declare_memory_scope_and_gate (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_learning_memory_proposal_must_declare_memory_scope_and_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.020s
+
+OK
+exit_code=0
+
+$ python3 -m forge validate software-rd --workspace forge
+Canonical asset validation passed.
+exit_code=0
+
+$ python3 -m forge validate-projection hermes examples/projections/hermes/software-rd
+Hermes projection validation passed.
+exit_code=0
+
+$ python3 -m forge validate-runtime-instance hermes examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+Runtime instance handoff validation passed.
+exit_code=0
+

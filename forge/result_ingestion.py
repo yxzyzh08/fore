@@ -219,6 +219,11 @@ def _validate_proposal_and_disposition(record: dict[str, Any], *, record_path: s
             errors.append(ValidationError(_display_path(proposal_path, root), "proposal.requires_human_approval", "must be true"))
         if not proposal.get("proposed_evolution_refs"):
             errors.append(ValidationError(_display_path(proposal_path, root), "proposal.proposed_evolution_refs", "must list proposed long-term asset refs"))
+        if proposal.get("proposal_type") == "MemoryEvolutionProposal":
+            if proposal.get("memory_scope") not in {"workspace_session", "workspace", "lifeform", "cross_workspace"}:
+                errors.append(ValidationError(_display_path(proposal_path, root), "proposal.memory_scope", "must declare workspace_session, workspace, lifeform or cross_workspace"))
+            if proposal.get("promotion_gate") != "proposal_disposition":
+                errors.append(ValidationError(_display_path(proposal_path, root), "proposal.promotion_gate", "must be proposal_disposition"))
         target_asset_ref = proposal.get("target_asset_ref")
         if target_asset_ref:
             field_path = _display_path(proposal_path, root)

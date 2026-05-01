@@ -2,6 +2,8 @@
 
 ## 2026-05-01
 
+- 17:48 codex: 提交 `4370e91 feat: add software-rd Hermes runtime handoff`；随后按 human 同意继续执行，新增 `Learning Memory Gate` concept，更新 `software-rd.learning_policy` 为 `proposal_disposition` gate，并新增 `MemoryEvolutionProposal` validator / tests；下一步收敛 0.3 release notes、changelog 和 tag。
+
 
 - 17:16 claude-reviewer: 完成 0.3 `software-rd` assets / Hermes Runtime Instance handoff read-only review，报告 `docs/reviews/release/0.3-software-rd-assets-runtime-handoff/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；无 blocking finding，I1/I2/M1-M4 已由 codex disposition 处理，M5 延后为 test hardening，M6/M7 记录为 intentional / future generalization；最终 captured validation 通过（209 expected files，50 tests OK，canonical/projection/result/runtime-instance/design-session validation passed）。
 - 17:16 codex: Human 同意推荐方案 2，`software-rd` Hermes runtime surface 确认为 per-project session；按 TDD 先新增失败测试并观察缺少 `lifeforms/software-rd/lifeform.yaml`、software-rd projection 和 `forge.runtime_instance`；随后创建 `lifeforms/software-rd/lifeform.yaml`、`workspaces/software/forge/software-rd-context-pack.yaml`、approval record、`examples/projections/hermes/software-rd/`、`examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、`forge/runtime_instance.py` 与 `tests/test_runtime_instance_handoff.py`，扩展 workspace attachment / projection context-pack resolution；captured validation 已通过（209 expected files、50 tests OK、canonical software-rd、Hermes projection、Runtime Instance handoff、RunRecord validation、design-session schema），下一步 read-only review / disposition。

@@ -12,6 +12,8 @@
 - Runtime result store, batch ingestion, query, retention or policy UI。
 - Automatic evolution proposal generator beyond explicit approval/disposition examples。
 - Factory Architect as an independent Lifeform / Hermes projection。
+- Formal `validate-design-session` CLI / semantic validator beyond current schema validation script。
+- Hermes session export / smoke-check evidence from real Hermes runtime。
 
 ## Rule
 

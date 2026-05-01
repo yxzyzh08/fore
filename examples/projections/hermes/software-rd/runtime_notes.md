@@ -24,6 +24,8 @@ Governance:
 - destructive_actions_require_explicit_user_request: True
 - generated_files_are_projection: True
 - human_approval_required_for_evolution: True
+- learning_promotion_gate: proposal_disposition
+- memory_update_mode: append_only_with_evidence
 
 Actors and executor notes:
 - primary_runtime_instance: type=runtime_instance

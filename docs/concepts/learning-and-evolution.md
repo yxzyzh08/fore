@@ -53,3 +53,10 @@ Runtime session / logs / trajectory / task state
 ## Memory Scope
 
 默认建议 workspace-scoped memory 优先，避免一个 Lifeform 在多个 Workspace 之间污染上下文。跨 Workspace 的 global memory 应只保存高度稳定、经过批准的偏好、方法和模板级经验。
+
+
+## 0.3 Learning Memory Gate
+
+0.3 将 `Learning Memory Gate` 固化为 `software-rd` 的默认学习边界：Runtime result 先进入 `RunRecord`，可提出 `MemoryEvolutionProposal` 或其他 evolution proposal；只有经过 `proposal_disposition` gate 后，workspace ContextPack、Lifeform memory、SkillSpec、template 或 cross-workspace memory 才能成为长期 canonical asset。
+
+`workspace_session` memory 可由 Hermes per-project session append-only 保存，但必须引用 RunRecord、design-session 或 validation evidence，且不能把 raw runtime output / executor trajectory 直接当作 memory 本体。详细规则见 `docs/concepts/learning-memory-gate.md`。

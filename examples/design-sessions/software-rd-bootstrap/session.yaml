@@ -3,7 +3,7 @@ lifeform_id: software-rd
 workspace_id: forge
 status: approved
 created_at: '2026-05-01T07:37:42Z'
-updated_at: '2026-05-01T09:16:23Z'
+updated_at: '2026-05-01T10:05:00Z'
 schema_version: 0.3-draft
 authoring_context:
   factory_architect_version: 0.3.0-draft
@@ -28,17 +28,13 @@ intent:
   raw_user_request: 做一个软件研发AI 生命体，参考 ../dev-workflow-skills/ 流程进行开发的研发AI 生命体 ，是参考，沟通时候，我们还可以调整
   target_users: 人类软件项目 owner、技术负责人、开发者或需要 AI 协作推进研发工作的用户。
 conversation_state:
-  stage: draft_assets_and_handoff_created_for_review
+  stage: learning_memory_gate_confirmed
   paused: false
   human_facing_summary: 用户已确认 software-rd、Forge workspace、owned-project full authority、只强制保留需求确认
-    gate，并采纳 Hermes per-project session；draft LifeformSpec、software-rd ContextPack、approval
-    record、Hermes projection 与 runtime handoff 已生成，learning/memory gate 仍按 approval-gated
-    默认策略保留为后续问题。
-  next_questions:
-  - oq-learning-memory
-  resume_prompt: 继续设计 software-rd Lifeform：审阅已生成的 draft canonical assets 与 Hermes
-    per-project session handoff；下一步确认 workspace memory / Lifeform memory / SkillSpec
-    evolution 的细粒度 gate，并根据 review disposition 调整 0.3 release evidence。
+    gate、Hermes per-project session；learning/memory gate 采用 proposal_disposition 默认策略。
+  next_questions: []
+  resume_prompt: 继续推进 0.3 release finalization：确认 acceptance closure、release notes、review/disposition
+    和 tag/commit。
 turn_log:
 - id: turn-001
   at: '2026-05-01T07:37:42Z'
@@ -72,6 +68,14 @@ turn_log:
   - d9
   extracted_open_questions:
   - oq-learning-memory
+- id: turn-004
+  at: '2026-05-01T10:05:00Z'
+  actor: human
+  summary: Human 同意继续执行建议：先提交 software-rd assets/runtime handoff batch，再采用 approval-gated
+    learning/memory gate 默认策略并推进 0.3 release finalization。
+  extracted_decisions:
+  - d10
+  extracted_open_questions: []
 workflow_reference:
   source: ../dev-workflow-skills/
   interpretation: 参考其阶段化研发方法，不把该 repo 的 skill pack 原样复制为 canonical SkillSpec。
@@ -145,9 +149,11 @@ question_set:
   topic: learning_memory
   question: 哪些研发经验可以进入 workspace memory？哪些必须先形成 proposal/disposition 才能成为长期 Lifeform
     记忆或 SkillSpec？
-  answer: 暂采用 approval-gated 默认策略：workspace memory 可在 per-project session 内沉淀；Lifeform
-    memory、SkillSpec 和 template evolution 必须 proposal / disposition 后进入长期资产。后续仍可细化。
-  resolved: false
+  answer: 采用 proposal_disposition gate：workspace_session memory 可 append-only 记录但必须引用
+    RunRecord/design-session evidence；workspace、lifeform、SkillSpec、template 和 cross-workspace
+    memory 需要 MemoryEvolutionProposal 或对应 evolution proposal，经 human disposition 后才能修改长期
+    canonical assets。
+  resolved: true
 question_backlog:
 - id: q-confirm-id
   priority: must
@@ -186,12 +192,13 @@ question_backlog:
   answer: 采用 Hermes per-project session；Forge workspace instance id 为 software-rd-for-forge。
 - id: q-learning-memory
   priority: should
-  status: deferred
+  status: answered
   question: 哪些研发经验可以进入 workspace memory？哪些必须先形成 proposal/disposition 才能成为长期 Lifeform
     记忆或 SkillSpec？
   why_needed: 0.2 RunRecord / proposal gate 需要延续到 0.3。
-  answer: 暂采用 approval-gated 默认策略：workspace memory 可在 per-project session 内沉淀；Lifeform
-    memory、SkillSpec 和 template evolution 必须 proposal / disposition 后进入长期资产。后续仍可细化。
+  answer: 采用 proposal_disposition gate：workspace_session memory 可 append-only with
+    evidence；workspace ContextPack、Lifeform memory、SkillSpec、template 和 cross-workspace
+    memory 必须 proposal/disposition 后进入长期资产。
 assumptions:
 - id: a1
   status: confirmed_by_human
@@ -218,9 +225,10 @@ assumptions:
     handoff 已创建为 0.3 sample evidence。
   can_be_changed_by: human
 - id: a6
-  status: default_policy_until_human_refines
-  summary: workspace memory 可在 per-project session 内沉淀；Lifeform memory、SkillSpec 和
-    template evolution 仍需 proposal / disposition approval gate。
+  status: confirmed_default_policy
+  summary: learning/memory gate 采用 proposal_disposition：workspace_session memory 可
+    append-only with evidence；长期 Lifeform、SkillSpec、template、ContextPack 和 cross-workspace
+    资产修改必须 human disposition。
   can_be_changed_by: human
 decisions:
 - id: d1
@@ -276,13 +284,15 @@ decisions:
   rationale: Human 同意推荐方案 2；该方案匹配 owned-project full authority，并能隔离不同项目的上下文、权限和 memory。
   evidence_refs:
   - examples/design-sessions/software-rd-bootstrap/transcript.md
-open_questions:
-- id: oq-learning-memory
-  topic: memory_learning
-  question: 如何定义 workspace memory、lifeform memory、SkillSpec evolution 的 approval gate。
-  blocking: false
-  current_default: workspace memory per_project_session allowed; long-term Lifeform
-    memory / SkillSpec evolution requires proposal / disposition.
+- id: d10
+  summary: software-rd learning/memory gate 采用 proposal_disposition 默认策略。
+  rationale: Human 同意继续执行建议；该策略延续 0.2 RunRecord governance，允许 per-project session
+    保留 workspace_session memory，但防止 Runtime output 直接改写长期 canonical assets。
+  evidence_refs:
+  - docs/concepts/learning-memory-gate.md
+  - lifeforms/software-rd/lifeform.yaml
+  - tests/test_runtime_result_ingestion.py
+open_questions: []
 draft_assets:
 - id: draft-lifeform-software-rd
   asset_type: LifeformSpec
@@ -339,6 +349,7 @@ evidence_refs:
 - examples/design-sessions/software-rd-bootstrap/approvals/approve-software-rd-draft.yaml
 - examples/projections/hermes/software-rd/.forge/manifest.json
 - examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+- docs/concepts/learning-memory-gate.md
 status_history:
 - at: '2026-05-01T07:37:42Z'
   actor: factory_architect
@@ -359,3 +370,9 @@ status_history:
   to: approved
   reason: Confirmed Hermes per-project session; draft canonical assets, ContextPack,
     approval record and Runtime Instance handoff were created for 0.3 sample validation.
+- at: '2026-05-01T10:05:00Z'
+  actor: factory_architect
+  from: approved
+  to: approved
+  reason: Learning/memory gate resolved with proposal_disposition policy while session
+    remains approved for 0.3 sample validation.

@@ -1,6 +1,6 @@
 # Forge 0.3 Acceptance Checklist
 
-本清单按 draft `docs/releases/0.3/scope/requirements.md` 中的 `F0.3-*` requirement ID 追踪 0.3 release gate。当前状态是 implementation in progress；software-rd draft assets 与 Hermes handoff 已生成，implementation review / disposition 尚未完成。
+本清单按 draft `docs/releases/0.3/scope/requirements.md` 中的 `F0.3-*` requirement ID 追踪 0.3 release gate。当前状态是 implementation validated；software-rd draft assets、Hermes handoff、learning/memory gate、implementation review / disposition 和 captured validation 已完成。
 
 ## Must-Have Requirements
 
@@ -25,8 +25,8 @@
 ## Should-Have Requirements
 
 - [ ] `F0.3-SHOULD-1` Hermes Session Export Notes（optional, not release-blocking）。
-- [ ] `F0.3-SHOULD-2` Design Session Resume Prompt（optional, not release-blocking）。
-- [ ] `F0.3-SHOULD-3` Runtime Result Loop For Design Session（optional, not release-blocking）。
+- [x] `F0.3-SHOULD-2` Design Session Resume Prompt（covered by `session.yaml` `resume_prompt`，optional）。
+- [x] `F0.3-SHOULD-3` Runtime Result Loop For Design Session（covered by `Learning Memory Gate` / `RunRecord` proposal path，optional）。
 
 ## Scope Draft Gate
 

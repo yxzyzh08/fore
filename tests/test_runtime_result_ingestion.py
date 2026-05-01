@@ -30,6 +30,44 @@ class RuntimeResultIngestionTests(unittest.TestCase):
         self.assertTrue(result.ok, result.format())
         self.assertIn("Runtime result validation passed", result.format())
 
+    def test_learning_memory_proposal_must_declare_memory_scope_and_gate(self) -> None:
+        record = self._load_sample()
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp_dir:
+            temp_root = Path(temp_dir)
+            proposal_path = temp_root / "proposal.yaml"
+            disposition_path = temp_root / "disposition.yaml"
+            proposal_ref = proposal_path.relative_to(ROOT).as_posix()
+            disposition_ref = disposition_path.relative_to(ROOT).as_posix()
+            proposal = {
+                "id": "memory-proposal-without-scope",
+                "source_run_record_id": record["id"],
+                "proposal_type": "MemoryEvolutionProposal",
+                "target_asset_type": "WorkspaceMemory",
+                "target_asset_ref": "workspaces/software/forge/software-rd-context-pack.yaml",
+                "requires_human_approval": True,
+                "status": "proposed",
+                "proposed_evolution_refs": ["workspaces/software/forge/software-rd-context-pack.yaml"],
+            }
+            disposition = {
+                "id": "memory-disposition-without-scope",
+                "related_run_record_id": record["id"],
+                "proposal_ref": proposal_ref,
+                "status": "deferred",
+                "canonical_changes_applied": False,
+            }
+            proposal_path.write_text(yaml.safe_dump(proposal, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            disposition_path.write_text(yaml.safe_dump(disposition, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            record["proposed_follow_up"][0]["kind"] = "MemoryEvolutionProposal"
+            record["proposed_follow_up"][0]["proposal_ref"] = proposal_ref
+            record["governance"]["disposition_ref"] = disposition_ref
+            path = self._write_temp_record(record, temp_dir)
+
+            result = validate_runtime_result(path, root=ROOT)
+
+        self.assertFalse(result.ok)
+        self.assertTrue(any(error.field == "proposal.memory_scope" for error in result.errors))
+        self.assertTrue(any(error.field == "proposal.promotion_gate" for error in result.errors))
+
     def test_missing_repo_artifact_reference_fails_with_structured_error(self) -> None:
         record = self._load_sample()
         record["result"]["artifacts"][0]["ref"] = "docs/missing-runtime-result-artifact.md"

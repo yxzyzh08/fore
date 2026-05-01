@@ -245,6 +245,7 @@ def _runtime_notes_content(lifeform: dict[str, Any], workspace: dict[str, Any], 
     tool_policy = lifeform.get("tool_policy") or {}
     evolution_policy = lifeform.get("evolution_policy") or {}
     context_policy = lifeform.get("context_policy") or {}
+    learning_policy = lifeform.get("learning_policy") or {}
     hermes_target = lifeform.get("runtime_targets", {}).get("hermes", {})
     runtime_instance = context_pack.get("runtime_instance") or {}
     session_surface = runtime_instance.get("session_surface") or hermes_target.get("runtime_instance_scope")
@@ -273,7 +274,9 @@ def _runtime_notes_content(lifeform: dict[str, Any], workspace: dict[str, Any], 
         + f"- high_risk_requires_approval: {tool_policy.get('high_risk_requires_approval')}\n"
         + f"- destructive_actions_require_explicit_user_request: {tool_policy.get('destructive_actions_require_explicit_user_request')}\n"
         + f"- generated_files_are_projection: {context_policy.get('generated_files_are_projection')}\n"
-        + f"- human_approval_required_for_evolution: {evolution_policy.get('human_approval_required')}\n\n"
+        + f"- human_approval_required_for_evolution: {evolution_policy.get('human_approval_required')}\n"
+        + f"- learning_promotion_gate: {learning_policy.get('workspace_memory_promotion_gate')}\n"
+        + f"- memory_update_mode: {learning_policy.get('memory_update_mode')}\n\n"
         + "Actors and executor notes:\n"
         + _actor_notes(lifeform.get("workflow_spec") or {})
         + "\n\n"

@@ -4,7 +4,10 @@ All notable user-visible changes to Forge will be documented in this file.
 
 ## Unreleased
 
-- No unreleased changes.
+- Added 0.3 conversational Lifeform creation sample for `software-rd`.
+- Added Hermes per-project Runtime Instance handoff validation via `python3 -m forge validate-runtime-instance`.
+- Added `Learning Memory Gate` concept and `MemoryEvolutionProposal` validation for memory scope / promotion gate.
+- Added `software-rd` canonical Lifeform, Forge workspace ContextPack, Hermes projection and approval evidence.
 
 ## 0.2 - 2026-05-01
 

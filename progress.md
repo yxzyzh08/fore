@@ -1,9 +1,9 @@
 ---
 title: Forge 项目进度
-current_stage: "0.3-software-rd-assets-handoff"
+current_stage: "0.3-implementation-validated"
 current_release: 0.3
 status: active
-last_updated: "2026-05-01T17:16"
+last_updated: "2026-05-01T17:48"
 ---
 
 ## 0.1 当前状态
@@ -61,19 +61,20 @@ last_updated: "2026-05-01T17:16"
 
 - Human 已选择并确认第一个 0.3 sample Lifeform：`software-rd`。
 - 已确认 Forge workspace、owned-project full authority、只强制保留需求确认 gate 和 Hermes per-project session。
-- Learning / memory gate 采用 approval-gated 默认策略，仍可后续细化。
-- 当前待决：software-rd assets / runtime handoff implementation review 与 disposition 收口。
+- Learning / memory gate 已采用 `proposal_disposition`：workspace_session memory append-only with evidence；长期 assets 需 proposal/disposition。
+- 当前待决：final release notes / changelog / tag。
 
 ## 0.3 下一步
 
-1. 对 `software-rd` canonical assets、Hermes projection、Runtime Instance handoff 和 validator 运行 read-only review / disposition。
-2. 处理 review findings 后复跑完整 deterministic validation，并更新 captured validation run。
-3. 后续细化 learning / memory gate，决定 workspace memory、Lifeform memory 和 SkillSpec evolution 的默认审批粒度。
+1. 完成 0.3 final release notes / changelog / tag。
+2. 如需远端发布，配置 remote 后 push `main` 与 release tag。
 
 ## 最新验证 / 评审
 
+- 0.3 learning / memory gate：`docs/concepts/learning-memory-gate.md` 已新增；`software-rd.learning_policy` 已声明 `proposal_disposition`；新增 validator coverage 要求 `MemoryEvolutionProposal.memory_scope` 与 `promotion_gate`；captured validation 保存到 `examples/validation-runs/2026-05-01-software-rd-learning-memory-gate.txt`。
+
 - 0.3 software-rd assets / handoff review：`docs/reviews/release/0.3-software-rd-assets-runtime-handoff/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已采纳 I1/I2/M1-M4，M5 作为 test hardening 延后，M6/M7 记录为 intentional / future generalization。
-- 0.3 software-rd assets / handoff：TDD RED 已观察到缺少 `lifeforms/software-rd/lifeform.yaml`、Hermes projection 和 `forge.runtime_instance`；随后新增 `lifeforms/software-rd/lifeform.yaml`、`workspaces/software/forge/software-rd-context-pack.yaml`、approval record、Hermes projection、`examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、`forge/runtime_instance.py`、`tests/test_runtime_instance_handoff.py`；captured validation 已通过（209 expected files、50 tests OK、canonical software-rd、Hermes projection、Runtime Instance handoff、RunRecord validation、design-session schema），independent review `PASS_WITH_MINOR` and disposition completed。
+- 0.3 software-rd assets / handoff：TDD RED 已观察到缺少 `lifeforms/software-rd/lifeform.yaml`、Hermes projection 和 `forge.runtime_instance`；随后新增 `lifeforms/software-rd/lifeform.yaml`、`workspaces/software/forge/software-rd-context-pack.yaml`、approval record、Hermes projection、`examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、`forge/runtime_instance.py`、`tests/test_runtime_instance_handoff.py`；captured validation 已通过（211 expected files、52 tests OK、canonical software-rd、Hermes projection、Runtime Instance handoff、RunRecord validation、design-session schema），independent review `PASS_WITH_MINOR` and disposition completed。
 - 0.3 software-rd design-session draft：`examples/design-sessions/software-rd-bootstrap/session.yaml` 已通过当前 `schemas/lifeform-design-session.schema.json` 校验；输出保存到 `examples/validation-runs/2026-05-01-software-rd-design-session-draft.txt`。Claude Code read-only review：`docs/reviews/release/0.3-software-rd-design-session-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `READY_WITH_CHANGES`；`2026-05-01-disposition.md` 已采纳并处理 B1/B2 与 M2-M8。
 - 0.3 scope draft review：`docs/reviews/release/0.3-scope-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `READY_WITH_CHANGES`；`2026-05-01-disposition.md` 已采纳并处理 blocking boundary ambiguity、schema compatibility、validation owner 和 evidence tracking。
 - 0.2 release notes / runbook：`docs/release-notes/0.2.md`、`docs/runbooks/forge-0.2-release.md` 已新增。

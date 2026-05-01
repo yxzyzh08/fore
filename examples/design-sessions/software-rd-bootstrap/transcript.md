@@ -71,3 +71,15 @@ Factory Architect disposition：
 - 创建 draft canonical assets：`lifeforms/software-rd/lifeform.yaml` 与 `workspaces/software/forge/software-rd-context-pack.yaml`。
 - 创建 approval record：`examples/design-sessions/software-rd-bootstrap/approvals/approve-software-rd-draft.yaml`，把 human 当前确认视为 0.3 sample draft assets 的 approval evidence。
 - 保留 learning / memory gate 的后续细化问题；当前默认策略是 workspace memory 可按 per-project session 沉淀，长期 Lifeform memory / SkillSpec / template evolution 仍需 proposal / disposition。
+
+
+## 2026-05-01 17:48
+
+Human 确认：同意继续执行建议，包括提交当前 `software-rd` assets / Runtime handoff batch、解决 learning / memory gate，并推进 0.3 release finalization。
+
+Factory Architect disposition：
+
+- 已提交当前 batch：`4370e91 feat: add software-rd Hermes runtime handoff`。
+- learning / memory gate 采用 `proposal_disposition` 默认策略。
+- Hermes per-project session 可以 append-only 保存带 evidence 的 `workspace_session` memory。
+- workspace ContextPack、Lifeform memory、SkillSpec、template 和 cross-workspace memory 必须通过 proposal / disposition 后才能修改长期 canonical assets。
