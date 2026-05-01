@@ -31,7 +31,7 @@ python3 -m forge validate-result examples/runtime-results/hermes/research-dev/ru
 
 最后一次发布前复跑结果：
 
-- `python3 scripts/validate_scaffold.py`：149 expected files and JSON schema syntax OK。
+- `python3 scripts/validate_scaffold.py`：152 expected files and JSON schema syntax OK。
 - `python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection tests.test_runtime_result_ingestion -v`：45 tests OK。
 - `python3 -m forge validate research-dev --workspace forge`：`Canonical asset validation passed.`
 - `python3 -m forge validate-projection hermes examples/projections/hermes/research-dev`：`Hermes projection validation passed.`

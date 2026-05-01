@@ -3,7 +3,7 @@ title: Forge 项目进度
 current_stage: "0.2-released"
 current_release: 0.2
 status: active
-last_updated: "2026-05-01T14:40"
+last_updated: "2026-05-01T14:45"
 ---
 
 ## 0.1 当前状态
@@ -35,7 +35,7 @@ last_updated: "2026-05-01T14:40"
 | Requirements baseline | completed | `docs/releases/0.2/scope/requirements.md` 已收敛为 stable `F0.2-*` baseline；Claude Code requirements review `Ready with changes`，disposition 已处理 |
 | Runtime Result Ingestion implementation | completed | 已新增 concept、schema、sample `RunRecord`、proposal / disposition examples、`validate-result` library/CLI、11 个 tests 和 captured run；Claude Code implementation review `PASS_WITH_MINOR`，disposition 已处理 |
 | Release notes / runbook | completed | `docs/release-notes/0.2.md`、`docs/releases/0.2/handoff/release-notes-draft.md` 和 `docs/runbooks/forge-0.2-release.md` 已发布 |
-| Release status | release-docs-ready | 0.2 release gate 已完成；release docs 验证通过；git tag `0.2` 待创建 |
+| Release status | released | 0.2 release gate 已完成；release docs 验证通过；annotated tag `0.2` 指向当前 release commit |
 
 ## 0.2 阻塞 / 待决
 
@@ -44,7 +44,7 @@ last_updated: "2026-05-01T14:40"
 
 ## 0.2 下一步
 
-1. 创建并确认 git tag `0.2`；如需远端发布，执行 `git push origin main` 和 `git push origin 0.2`。
+1. 如需远端发布，执行 `git push origin main` 和 `git push origin 0.2`。
 2. 选择 0.3 / 下一开发 slice：portable workspace root token、OpenClaw Adapter prototype、`forge design <lifeform>` CLI、真实 Hermes Runtime bridge 或 `CaseRecord` direction。
 
 ## 最新验证 / 评审
