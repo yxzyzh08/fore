@@ -1,0 +1,19 @@
+id: approval-2026-05-01-software-rd-draft
+related_session_id: design-session-2026-05-01-software-rd-bootstrap
+asset_ref: lifeforms/software-rd/lifeform.yaml
+asset_refs:
+  - lifeforms/software-rd/lifeform.yaml
+  - workspaces/software/forge/software-rd-context-pack.yaml
+  - examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+change_type: create
+proposed_change: Create the software-rd sample Lifeform draft, attach it to the Forge workspace through a dedicated ContextPack, and prepare a Hermes per-project session handoff for 0.3 evidence.
+proposer: factory_architect
+approver: human
+status: approved
+proposed_at: "2026-05-01T09:16:23Z"
+decided_at: "2026-05-01T09:16:23Z"
+rationale: Human confirmed software-rd, Forge workspace, full owned-project authority, requirements-confirmation-only mandatory gate, and Hermes per-project session surface.
+evidence_refs:
+  - examples/design-sessions/software-rd-bootstrap/session.yaml
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+  - docs/releases/0.3/scope/requirements.md

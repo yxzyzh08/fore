@@ -2,10 +2,10 @@
 
 ## Required During 0.3 Implementation
 
-- [ ] Update `docs/concepts/lifeform-design-session.md` with conversation-first fields: `conversation_state`、`question_backlog`、`turn_log` / transcript refs、assumptions、resume prompts and draft asset transitions。
+- [x] Update `docs/concepts/lifeform-design-session.md` with conversation-first fields: `conversation_state`、`question_backlog`、`turn_log` / transcript refs、assumptions、resume prompts and draft asset transitions。
 - [ ] Update `schemas/lifeform-design-session.schema.json` to validate the 0.3 conversational session shape。
-- [ ] Update `docs/architecture/runtime-adapters.md` or add a dedicated Hermes Runtime Instance architecture note for handoff semantics。
-- [ ] If new validation commands are implemented, update `README.md`、`docs/index.md` and relevant runbooks。
+- [x] Update `docs/architecture/runtime-adapters.md` or add a dedicated Hermes Runtime Instance architecture note for handoff semantics。
+- [x] If new validation commands are implemented, update `README.md`、`docs/index.md` and relevant runbooks。
 - [ ] If 0.3 confirms a new long-term RuntimeInstanceSpec, add it to `docs/concepts/` and `schemas/` with review / disposition。
 
 ## Not Required For 0.3 Must Have

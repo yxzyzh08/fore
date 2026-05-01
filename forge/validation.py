@@ -175,17 +175,20 @@ def validate_workspace_links(
     errors: list[ValidationError] = []
     lifeform_id = lifeform.get("id")
     workspace_id = workspace.get("id")
+    workspace_lifeform_ids = workspace.get("lifeform_ids") if isinstance(workspace.get("lifeform_ids"), list) else []
+    declared_lifeform_ids = [workspace.get("lifeform_id"), *workspace_lifeform_ids]
 
-    if workspace.get("lifeform_id") != lifeform_id:
+    if lifeform_id not in declared_lifeform_ids:
         errors.append(
             ValidationError(
                 str(workspace_path),
                 "workspace.lifeform_id",
-                f"must match lifeform id {lifeform_id!r}",
+                f"must include lifeform id {lifeform_id!r}",
             )
         )
-
-    expected_context_pack_path = workspace_path.parent / str(workspace.get("context_pack", ""))
+    context_pack_refs = workspace.get("context_packs") if isinstance(workspace.get("context_packs"), dict) else {}
+    context_pack_ref = context_pack_refs.get(lifeform_id, workspace.get("context_pack", ""))
+    expected_context_pack_path = workspace_path.parent / str(context_pack_ref)
     if _normalize_relative_path(expected_context_pack_path) != _normalize_relative_path(context_pack_path):
         errors.append(
             ValidationError(
@@ -194,6 +197,7 @@ def validate_workspace_links(
                 f"must point to {context_pack_path.name!r}",
             )
         )
+
 
     if context_pack.get("lifeform_id") != lifeform_id:
         errors.append(
@@ -224,8 +228,19 @@ def validate_canonical_assets(
 ) -> ValidationResult:
     lifeform_path = Path("lifeforms") / lifeform_id / "lifeform.yaml"
     workspace_path = Path("workspaces/software") / workspace_id / "workspace.yaml"
-    # 0.1 validates the canonical location first, then checks workspace.context_pack points here.
-    context_pack_path = workspace_path.parent / "context-pack.yaml"
+    # Validate the default context-pack path first; per-lifeform workspace attachments
+    # can declare overrides through workspace.context_packs.<lifeform_id>.
+    default_context_pack_path = workspace_path.parent / "context-pack.yaml"
+    workspace_file = root / workspace_path
+    if workspace_file.is_file():
+        try:
+            workspace_for_context = load_yaml(workspace_file) or {}
+        except Exception:
+            workspace_for_context = {}
+        context_pack_ref = (workspace_for_context.get("context_packs") or {}).get(lifeform_id)
+        context_pack_path = workspace_path.parent / str(context_pack_ref) if context_pack_ref else default_context_pack_path
+    else:
+        context_pack_path = default_context_pack_path
 
     missing_errors = _missing_asset_errors(root, [lifeform_path, workspace_path, context_pack_path])
     if missing_errors:

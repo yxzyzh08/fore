@@ -19,7 +19,7 @@
     },
     {
       "path": "workspaces/software/forge/workspace.yaml",
-      "checksum": "sha256:fc5d7121fe12fd4536a8a869c78b2eb766094bdaed5a7fa91794cacdde44c54a"
+      "checksum": "sha256:5fb1831361d171388814acf173206684b1ec5ff565002734e259f94598d660cb"
     },
     {
       "path": "workspaces/software/forge/context-pack.yaml",
@@ -32,6 +32,6 @@
     "version": "0.1.0"
   },
   "drift": {
-    "baseline_hash": "sha256:d6309bf7a33650a9c57a82025d0564fe56cadd3971dd75bb8247163878a6bdcc"
+    "baseline_hash": "sha256:18da3375287667d5c684546cefe5a14277f5bd0dea8d12fea5f639c139889287"
   }
 }

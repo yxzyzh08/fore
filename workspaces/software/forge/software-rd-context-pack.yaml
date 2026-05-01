@@ -1,0 +1,40 @@
+id: forge-software-rd-context
+workspace_id: forge
+lifeform_id: software-rd
+version: 0.3.0-draft
+workspace_type: software_repo
+source_paths:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - progress.md
+  - progress-history.md
+  - docs/prd/forge-prd.md
+  - docs/releases/0.3/
+  - docs/concepts/
+  - docs/architecture/
+  - lifeforms/software-rd/lifeform.yaml
+generated_targets:
+  - examples/projections/hermes/software-rd/profile.yaml
+  - examples/projections/hermes/software-rd/system_prompt.md
+  - examples/projections/hermes/software-rd/skills/index.md
+  - examples/projections/hermes/software-rd/memory_seed.md
+  - examples/projections/hermes/software-rd/runtime_notes.md
+documentation_profile: software-project-default
+memory_scope: per_project_session
+drift_detection:
+  enabled: true
+  marker_strategy: source_ref_in_frontmatter_or_header
+runtime_instance:
+  target: hermes
+  session_surface: per_project
+  instance_id: software-rd-for-forge
+  handoff_ref: examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+authority:
+  owned_project_authority: full
+  per_action_confirmation_required: false
+  external_publish_requires_explicit_user_request: true
+notes:
+  - software-rd 使用 Forge 仓库作为第一个 sample workspace；同一 Lifeform 后续可绑定到其他 owned repositories。
+  - 只强制保留需求确认 gate；dev-workflow-skills 其余流程按任务风险作为参考启用。
+  - workspace memory 可随项目运行沉淀；Lifeform memory、SkillSpec 和 template evolution 仍需 proposal / disposition。

@@ -1,0 +1,10 @@
+software-rd design session schema validation passed.
+session=examples/design-sessions/software-rd-bootstrap/session.yaml
+schema=schemas/lifeform-design-session.schema.json
+schema_version=0.3-draft
+question_backlog=6
+open_questions=1
+draft_assets=3
+confirmed=software-rd, forge workspace, owned-project full authority, requirements-confirmation gate, Hermes per-project session
+pending=learning/memory gate fine-grained policy
+approval_state=approved

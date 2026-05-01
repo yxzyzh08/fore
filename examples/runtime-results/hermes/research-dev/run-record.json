@@ -29,7 +29,7 @@
       },
       {
         "path": "workspaces/software/forge/workspace.yaml",
-        "checksum": "sha256:fc5d7121fe12fd4536a8a869c78b2eb766094bdaed5a7fa91794cacdde44c54a"
+        "checksum": "sha256:5fb1831361d171388814acf173206684b1ec5ff565002734e259f94598d660cb"
       },
       {
         "path": "workspaces/software/forge/context-pack.yaml",

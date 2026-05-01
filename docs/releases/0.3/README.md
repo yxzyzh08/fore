@@ -23,7 +23,7 @@ Human intent
 - Human direction：0.3 应覆盖持续人机沟通创建 Lifeform；不要把它设计成一键生成生命体。
 - Runtime decision for 0.3：Hermes-only Runtime Instance；OpenClaw 保持兼容方向但不进入 0.3 release gate。
 - Review status：0.3 scope draft read-only review `READY_WITH_CHANGES`，disposition 已处理 blocking boundary ambiguity。
-- Current next gate：human 确认第一个 0.3 sample Lifeform 后进入 implementation。
+- Current next gate：human 已选择 `software-rd`；id、Forge workspace、owned-project authority、mandatory requirements-confirmation gate 和 Hermes per-project session 已确认；draft canonical assets、approval record、Hermes projection 和 Runtime Instance handoff 已生成，等待 implementation review / disposition 收口。
 
 ## Navigation
 

@@ -14,7 +14,7 @@ Forge 是 AI 生命体工厂和控制平面，用于定义、生成、治理、�
 - `docs/runbooks/forge-0.1-self-bootstrap.md`：使用 0.1 继续自举开发 Forge 的操作手册。
 - `docs/runbooks/forge-0.2-release.md`：0.2 Runtime Result Ingestion Sample 的验证、发布和维护操作手册。
 - `docs/releases/0.2/`：0.2 release package；Runtime Result Ingestion Sample 已发布。
-- `docs/releases/0.3/`：0.3 scope draft 已 review；方向是 Hermes-backed conversational Lifeform creation，通过持续人机沟通创建生命体，不做一键生成。
+- `docs/releases/0.3/`：0.3 正在实现 Hermes-backed conversational Lifeform creation；当前样例 Lifeform 为 `software-rd`，Hermes runtime surface 采用 per-project session。
 - `docs/release-notes/0.2.md`：0.2 release notes。
 
 ## Bootstrap Validation
@@ -47,3 +47,11 @@ python3 -m forge validate-result examples/runtime-results/hermes/research-dev/ru
 ```
 
 该入口校验 0.2 sample `RunRecord` 的 schema、canonical refs、Hermes projection provenance 和 approval-gated proposal boundary；它只做 validation，不写入 canonical assets。
+
+## Runtime Instance Handoff
+
+```bash
+python3 -m forge validate-runtime-instance hermes examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+```
+
+该入口校验 0.3 sample Hermes Runtime Instance handoff，确认 handoff refs 指向 projection manifest、profile、skills、memory seed 和 runtime notes；验证不需要 Hermes credentials 或运行中的 Runtime。

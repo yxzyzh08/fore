@@ -47,6 +47,21 @@ class HermesProjectionTests(unittest.TestCase):
                 self.assertIn(GENERATED_MARKER, content, relative_path)
                 self.assertIn("Source manifest: .forge/manifest.json", content, relative_path)
 
+    def test_software_rd_projection_uses_per_project_session_surface(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_dir = Path(temp_dir) / "hermes" / "software-rd"
+
+            result = compile_hermes_projection("software-rd", "forge", output_dir=output_dir, root=ROOT)
+
+            self.assertTrue(result.ok, result.format())
+            profile = (output_dir / "profile.yaml").read_text(encoding="utf-8")
+            runtime_notes = (output_dir / "runtime_notes.md").read_text(encoding="utf-8")
+            manifest = json.loads((output_dir / ".forge/manifest.json").read_text(encoding="utf-8"))
+            self.assertIn("runtime_instance_scope: per_project_session", profile)
+            self.assertIn("session_surface: per-project", runtime_notes)
+            self.assertEqual("software-rd", manifest["lifeform"]["id"])
+            self.assertEqual("forge", manifest["workspace"]["id"])
+
     def test_manifest_contains_required_runtime_and_source_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             output_dir = Path(temp_dir) / "hermes" / "research-dev"

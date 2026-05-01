@@ -105,6 +105,19 @@ status_history:
     reason: Session created.
 ```
 
+## 0.3 Conversation-First Extension
+
+0.3 将 `LifeformDesignSession` 从单次 bootstrap snapshot 扩展为可暂停、可恢复的多轮设计状态。新增或明确的字段包括：
+
+- `schema_version`：区分 0.1 archival shape 和 0.3 conversational shape。
+- `conversation_state`：当前阶段、暂停状态、下一步问题、人类可读 summary 和 resume prompt。
+- `turn_log`：每轮沟通提取出的决策、开放问题和证据链接；长文本仍可放入 `transcript.md`。
+- `question_backlog`：必问 / 可选 / 已回答 / deferred 问题，缺少关键信息时记录为 open question，而不是编造字段。
+- `assumptions`：Forge 暂用假设及可被谁修改。
+- `draft_asset_plan`：尚未生成或已生成的 draft asset 计划，用于连接 approval gate、canonical asset diff 和 Runtime handoff。
+
+0.3 的 sample `software-rd` 使用持续沟通确认 id、workspace、authority、mandatory gate 和 Hermes `per_project_session` surface 后，才生成 draft canonical assets、approval record、Hermes projection 和 Runtime Instance handoff。
+
 ## Field Semantics
 
 | Field | Semantics |

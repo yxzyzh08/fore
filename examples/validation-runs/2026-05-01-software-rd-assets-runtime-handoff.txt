@@ -1,0 +1,103 @@
+software-rd assets and Hermes Runtime Instance handoff validation
+timestamp=2026-05-01T09:16:23Z
+runtime_surface=per_project_session
+lifeform=software-rd
+workspace=forge
+instance_id=software-rd-for-forge
+review=PASS_WITH_MINOR
+disposition=accepted important findings; M5 deferred
+
+$ python3 scripts/validate_scaffold.py
+Forge scaffold validation passed.
+Checked 209 expected files and JSON schema syntax.
+exit_code=0
+
+$ git diff --check
+exit_code=0
+
+$ python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection tests.test_runtime_instance_handoff tests.test_runtime_result_ingestion -v
+test_cli_validate_command_passes (tests.test_canonical_validation.CanonicalValidationTests.test_cli_validate_command_passes) ... ok
+test_cli_validate_command_writes_failures_to_stderr (tests.test_canonical_validation.CanonicalValidationTests.test_cli_validate_command_writes_failures_to_stderr) ... ok
+test_end_nodes_must_not_duplicate_node_ids (tests.test_canonical_validation.CanonicalValidationTests.test_end_nodes_must_not_duplicate_node_ids) ... ok
+test_missing_lifeform_returns_structured_error (tests.test_canonical_validation.CanonicalValidationTests.test_missing_lifeform_returns_structured_error) ... ok
+test_next_target_can_reference_end_node (tests.test_canonical_validation.CanonicalValidationTests.test_next_target_can_reference_end_node) ... ok
+test_research_dev_assets_pass_validation (tests.test_canonical_validation.CanonicalValidationTests.test_research_dev_assets_pass_validation) ... ok
+test_service_workflow_standby_node_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_service_workflow_standby_node_must_exist) ... ok
+test_service_workflow_trigger_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_service_workflow_trigger_target_must_exist) ... ok
+test_software_rd_assets_pass_validation (tests.test_canonical_validation.CanonicalValidationTests.test_software_rd_assets_pass_validation) ... ok
+test_task_workflow_must_define_end_nodes (tests.test_canonical_validation.CanonicalValidationTests.test_task_workflow_must_define_end_nodes) ... ok
+test_workflow_next_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_next_target_must_exist) ... ok
+test_workflow_node_actor_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_node_actor_must_exist) ... ok
+test_workflow_rule_then_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_rule_then_target_must_exist) ... ok
+test_workflow_start_node_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_start_node_must_exist) ... ok
+test_workspace_context_pack_declared_path_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_declared_path_must_match) ... ok
+test_workspace_context_pack_lifeform_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_lifeform_link_must_match) ... ok
+test_workspace_context_pack_path_allows_dot_relative_notation (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_path_allows_dot_relative_notation) ... ok
+test_workspace_context_pack_workspace_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_workspace_link_must_match) ... ok
+test_workspace_lifeform_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_lifeform_link_must_match) ... ok
+test_baseline_hash_ignores_manifest_baseline_field (tests.test_hermes_projection.HermesProjectionTests.test_baseline_hash_ignores_manifest_baseline_field) ... ok
+test_cli_compile_projection_writes_requested_output (tests.test_hermes_projection.HermesProjectionTests.test_cli_compile_projection_writes_requested_output) ... ok
+test_cli_validate_projection_rejects_missing_output (tests.test_hermes_projection.HermesProjectionTests.test_cli_validate_projection_rejects_missing_output) ... ok
+test_compile_force_allows_overwriting_drifted_projection (tests.test_hermes_projection.HermesProjectionTests.test_compile_force_allows_overwriting_drifted_projection) ... ok
+test_compile_rejects_overwriting_drifted_projection_without_force (tests.test_hermes_projection.HermesProjectionTests.test_compile_rejects_overwriting_drifted_projection_without_force) ... ok
+test_compile_returns_canonical_validation_failure (tests.test_hermes_projection.HermesProjectionTests.test_compile_returns_canonical_validation_failure) ... ok
+test_compile_writes_required_projection_files (tests.test_hermes_projection.HermesProjectionTests.test_compile_writes_required_projection_files) ... ok
+test_default_output_dir_points_to_build_tree (tests.test_hermes_projection.HermesProjectionTests.test_default_output_dir_points_to_build_tree) ... ok
+test_manifest_contains_required_runtime_and_source_metadata (tests.test_hermes_projection.HermesProjectionTests.test_manifest_contains_required_runtime_and_source_metadata) ... ok
+test_projection_validation_detects_missing_generated_marker (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_missing_generated_marker) ... ok
+test_projection_validation_detects_output_drift (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_output_drift) ... ok
+test_projection_validation_detects_source_checksum_drift (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_source_checksum_drift) ... ok
+test_projection_validation_passes_for_fresh_compile (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_passes_for_fresh_compile) ... ok
+test_projection_validation_rejects_malformed_manifest_json (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_rejects_malformed_manifest_json) ... ok
+test_projection_validation_rejects_wrong_runtime_target (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_rejects_wrong_runtime_target) ... ok
+test_readable_projection_files_include_generated_marker (tests.test_hermes_projection.HermesProjectionTests.test_readable_projection_files_include_generated_marker) ... ok
+test_software_rd_projection_uses_per_project_session_surface (tests.test_hermes_projection.HermesProjectionTests.test_software_rd_projection_uses_per_project_session_surface) ... ok
+test_cli_validate_runtime_instance_passes (tests.test_runtime_instance_handoff.RuntimeInstanceHandoffTests.test_cli_validate_runtime_instance_passes) ... ok
+test_handoff_rejects_projection_manifest_mismatch (tests.test_runtime_instance_handoff.RuntimeInstanceHandoffTests.test_handoff_rejects_projection_manifest_mismatch) ... ok
+test_software_rd_handoff_passes_validation (tests.test_runtime_instance_handoff.RuntimeInstanceHandoffTests.test_software_rd_handoff_passes_validation) ... ok
+test_cli_validate_result_does_not_write_canonical_assets (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_cli_validate_result_does_not_write_canonical_assets) ... ok
+test_cli_validate_result_writes_failures_to_stderr (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_cli_validate_result_writes_failures_to_stderr) ... ok
+test_example_run_record_passes_validation (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_example_run_record_passes_validation) ... ok
+test_missing_lifeform_reference_fails_with_structured_error (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_missing_lifeform_reference_fails_with_structured_error) ... ok
+test_missing_proposed_evolution_ref_fails (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_missing_proposed_evolution_ref_fails) ... ok
+test_missing_repo_artifact_reference_fails_with_structured_error (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_missing_repo_artifact_reference_fails_with_structured_error) ... ok
+test_projection_source_provenance_mismatch_fails (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_projection_source_provenance_mismatch_fails) ... ok
+test_proposal_without_human_approval_gate_fails (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_proposal_without_human_approval_gate_fails) ... ok
+test_repo_local_refs_must_stay_under_root (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_repo_local_refs_must_stay_under_root) ... ok
+test_schema_failure_reports_missing_required_field (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_schema_failure_reports_missing_required_field) ... ok
+test_schema_requires_source_kind_and_date_time (tests.test_runtime_result_ingestion.RuntimeResultIngestionTests.test_schema_requires_source_kind_and_date_time) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 1.016s
+
+OK
+exit_code=0
+
+$ python3 -m forge validate research-dev --workspace forge
+Canonical asset validation passed.
+exit_code=0
+
+$ python3 -m forge validate software-rd --workspace forge
+Canonical asset validation passed.
+exit_code=0
+
+$ python3 -m forge validate-projection hermes examples/projections/hermes/research-dev
+Hermes projection validation passed.
+exit_code=0
+
+$ python3 -m forge validate-projection hermes examples/projections/hermes/software-rd
+Hermes projection validation passed.
+exit_code=0
+
+$ python3 -m forge validate-result examples/runtime-results/hermes/research-dev/run-record.json
+Runtime result validation passed.
+exit_code=0
+
+$ python3 -m forge validate-runtime-instance hermes examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+Runtime instance handoff validation passed.
+exit_code=0
+
+$ design-session schema examples/design-sessions/research-dev-bootstrap/session.yaml
+examples/design-sessions/research-dev-bootstrap/session.yaml: passed
+$ design-session schema examples/design-sessions/software-rd-bootstrap/session.yaml
+examples/design-sessions/software-rd-bootstrap/session.yaml: passed

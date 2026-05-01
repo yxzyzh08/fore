@@ -93,24 +93,39 @@ def _marker(comment_prefix: str) -> str:
     return f"{comment_prefix} {GENERATED_MARKER}\n{comment_prefix} {MANIFEST_REF}\n"
 
 
+def _workspace_path(workspace_id: str) -> Path:
+    return Path("workspaces/software") / workspace_id / "workspace.yaml"
+
+
+def _context_pack_path(root: Path, lifeform_id: str, workspace_id: str) -> Path:
+    workspace_path = _workspace_path(workspace_id)
+    workspace_file = root / workspace_path
+    if workspace_file.is_file():
+        workspace = load_yaml(workspace_file) or {}
+        context_pack_ref = (workspace.get("context_packs") or {}).get(lifeform_id)
+        if context_pack_ref:
+            return workspace_path.parent / str(context_pack_ref)
+    return workspace_path.parent / "context-pack.yaml"
+
+
 def _load_assets(root: Path, lifeform_id: str, workspace_id: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     lifeform = load_yaml(root / "lifeforms" / lifeform_id / "lifeform.yaml")
-    workspace = load_yaml(root / "workspaces/software" / workspace_id / "workspace.yaml")
-    context_pack = load_yaml(root / "workspaces/software" / workspace_id / "context-pack.yaml")
+    workspace = load_yaml(root / _workspace_path(workspace_id))
+    context_pack = load_yaml(root / _context_pack_path(root, lifeform_id, workspace_id))
     return lifeform, workspace, context_pack
 
 
-def _source_paths(lifeform_id: str, workspace_id: str) -> tuple[Path, ...]:
+def _source_paths(root: Path, lifeform_id: str, workspace_id: str) -> tuple[Path, ...]:
     return (
         Path("lifeforms") / lifeform_id / "lifeform.yaml",
-        Path("workspaces/software") / workspace_id / "workspace.yaml",
-        Path("workspaces/software") / workspace_id / "context-pack.yaml",
+        _workspace_path(workspace_id),
+        _context_pack_path(root, lifeform_id, workspace_id),
     )
 
 
 def _source_entries(root: Path, lifeform_id: str, workspace_id: str) -> list[dict[str, str]]:
     entries = []
-    for path in _source_paths(lifeform_id, workspace_id):
+    for path in _source_paths(root, lifeform_id, workspace_id):
         entries.append({"path": path.as_posix(), "checksum": _sha256_file(root / path)})
     return entries
 
@@ -162,6 +177,9 @@ def _profile_content(lifeform: dict[str, Any], workspace: dict[str, Any], contex
             "generated_files_are_projection": True,
         },
     }
+    runtime_instance_scope = lifeform.get("runtime_targets", {}).get("hermes", {}).get("runtime_instance_scope")
+    if runtime_instance_scope:
+        profile["runtime_instance_scope"] = runtime_instance_scope
     body = yaml.safe_dump(profile, allow_unicode=True, sort_keys=False)
     return _marker("#") + body
 
@@ -173,7 +191,7 @@ def _system_prompt_content(lifeform: dict[str, Any]) -> str:
     outcomes = "\n".join(f"- {item}" for item in charter.get("long_term_outcomes") or [])
     return (
         _marker("<!--")
-        + "# Research Development Lifeform System Prompt Fragment\n\n"
+        + f"# {lifeform.get('name')} System Prompt Fragment\n\n"
         + f"Role: {charter.get('role')}\n\n"
         + f"Purpose: {charter.get('purpose')}\n\n"
         + "Long-term outcomes:\n"
@@ -227,6 +245,9 @@ def _runtime_notes_content(lifeform: dict[str, Any], workspace: dict[str, Any], 
     tool_policy = lifeform.get("tool_policy") or {}
     evolution_policy = lifeform.get("evolution_policy") or {}
     context_policy = lifeform.get("context_policy") or {}
+    hermes_target = lifeform.get("runtime_targets", {}).get("hermes", {})
+    runtime_instance = context_pack.get("runtime_instance") or {}
+    session_surface = runtime_instance.get("session_surface") or hermes_target.get("runtime_instance_scope")
     return (
         _marker("<!--")
         + "# Hermes Runtime Notes\n\n"
@@ -236,8 +257,19 @@ def _runtime_notes_content(lifeform: dict[str, Any], workspace: dict[str, Any], 
         + "Workspace:\n"
         + f"- id: {workspace.get('id')}\n"
         + f"- root: {workspace.get('root')}\n"
-        + f"- documentation_profile: {workspace.get('documentation_profile')}\n\n"
+        + f"- documentation_profile: {workspace.get('documentation_profile')}\n"
+        + f"- context_pack_id: {context_pack.get('id')}\n\n"
+        + (
+            "Runtime instance:\n"
+            + f"- session_surface: {str(session_surface).replace('_', '-')}\n"
+            + f"- instance_id: {runtime_instance.get('instance_id')}\n"
+            + f"- handoff_ref: {runtime_instance.get('handoff_ref')}\n\n"
+            if runtime_instance or session_surface
+            else ""
+        )
         + "Governance:\n"
+        + (f"- owned_project_authority: {tool_policy.get('owned_project_authority')}\n" if tool_policy.get('owned_project_authority') is not None else "")
+        + (f"- per_action_confirmation_required_for_owned_projects: {tool_policy.get('per_action_confirmation_required_for_owned_projects')}\n" if tool_policy.get('per_action_confirmation_required_for_owned_projects') is not None else "")
         + f"- high_risk_requires_approval: {tool_policy.get('high_risk_requires_approval')}\n"
         + f"- destructive_actions_require_explicit_user_request: {tool_policy.get('destructive_actions_require_explicit_user_request')}\n"
         + f"- generated_files_are_projection: {context_policy.get('generated_files_are_projection')}\n"

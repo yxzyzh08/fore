@@ -1,0 +1,68 @@
+id: hermes-software-rd-for-forge
+runtime:
+  target: hermes
+  instance_id: software-rd-for-forge
+  session_surface: per_project_session
+  adapter_version: 0.1.0
+lifeform:
+  id: software-rd
+  version: 0.3.0-draft
+workspace:
+  id: forge
+  root: /home/cgs/github_projects/forge
+projection:
+  path: examples/projections/hermes/software-rd
+  manifest_ref: examples/projections/hermes/software-rd/.forge/manifest.json
+  projection_id: hermes-software-rd-0.1
+profile:
+  profile_ref: examples/projections/hermes/software-rd/profile.yaml
+  system_prompt_ref: examples/projections/hermes/software-rd/system_prompt.md
+  runtime_notes_ref: examples/projections/hermes/software-rd/runtime_notes.md
+skills:
+  index_ref: examples/projections/hermes/software-rd/skills/index.md
+  mandatory:
+    - requirements-clarification
+  optional_risk_based:
+    - test-driven-development
+    - requesting-code-review
+    - delivery-qa
+memory:
+  memory_seed_ref: examples/projections/hermes/software-rd/memory_seed.md
+  scope: per_project_session
+  workspace_memory: allowed
+  lifeform_memory_requires_approval: true
+toolsets:
+  default:
+    - file
+    - terminal
+    - search
+    - todo
+  executors:
+    codex: executor_under_runtime_control
+    claude_code: executor_under_runtime_control
+approval_boundaries:
+  owned_project_authority: full
+  per_action_confirmation_required_for_owned_project: false
+  requirements_confirmation_required_before_execution: true
+  destructive_actions_require_explicit_user_request: true
+  external_publish_requires_explicit_user_request: true
+  canonical_lifeform_asset_changes_require_human_approval: true
+resume_rules:
+  session_key: software-rd-for-forge
+  resume_from:
+    - progress.md
+    - progress-history.md
+    - examples/design-sessions/software-rd-bootstrap/session.yaml
+  required_start_checks:
+    - git status --short --branch
+    - read AGENTS.md
+    - read progress.md
+result_ingestion:
+  expected_record_type: RunRecord
+  expected_runtime_target: hermes
+  sample_path_pattern: examples/runtime-results/hermes/software-rd/<run-id>/run-record.json
+governance:
+  canonical_source: Forge canonical assets
+  generated_files_are_projection: true
+  canonical_changes_require_approval: true
+  handoff_is_not_runtime_session_log: true

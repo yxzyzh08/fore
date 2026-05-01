@@ -32,6 +32,12 @@ class CanonicalValidationTests(unittest.TestCase):
         self.assertTrue(result.ok, result.format())
         self.assertIn("Canonical asset validation passed", result.format())
 
+    def test_software_rd_assets_pass_validation(self) -> None:
+        result = validate_canonical_assets("software-rd", "forge", root=ROOT)
+
+        self.assertTrue(result.ok, result.format())
+        self.assertIn("Canonical asset validation passed", result.format())
+
     def test_missing_lifeform_returns_structured_error(self) -> None:
         result = validate_canonical_assets("missing-lifeform", "forge", root=ROOT)
 
@@ -147,6 +153,7 @@ class CanonicalValidationTests(unittest.TestCase):
     def test_workspace_lifeform_link_must_match(self) -> None:
         lifeform, workspace, context_pack = self._workspace_fixture()
         workspace["lifeform_id"] = "other-lifeform"
+        workspace["lifeform_ids"] = []
 
         errors = validate_workspace_links(
             lifeform,
@@ -163,6 +170,7 @@ class CanonicalValidationTests(unittest.TestCase):
     def test_workspace_context_pack_declared_path_must_match(self) -> None:
         lifeform, workspace, context_pack = self._workspace_fixture()
         workspace["context_pack"] = "other-context-pack.yaml"
+        workspace["context_packs"] = {}
 
         errors = validate_workspace_links(
             lifeform,

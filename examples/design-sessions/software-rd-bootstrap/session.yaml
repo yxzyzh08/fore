@@ -1,0 +1,361 @@
+id: design-session-2026-05-01-software-rd-bootstrap
+lifeform_id: software-rd
+workspace_id: forge
+status: approved
+created_at: '2026-05-01T07:37:42Z'
+updated_at: '2026-05-01T09:16:23Z'
+schema_version: 0.3-draft
+authoring_context:
+  factory_architect_version: 0.3.0-draft
+  source_release: docs/releases/0.3/
+  runtime_target: hermes
+  runtime_instance_scope: per_project_session
+  reference_sources:
+  - ref: ../dev-workflow-skills/AGENT.md
+    reason: 参考 skill pack 的阶段化软件交付流程和进度纪律。
+  - ref: ../dev-workflow-skills/skills/workflow-protocol/SKILL.md
+    reason: 参考冻结、评审、CR、证据和 progress update 规则。
+  - ref: ../dev-workflow-skills/skills/workflow-router/SKILL.md
+    reason: 参考会话启动和下一步路由职责。
+  - ref: ../dev-workflow-skills/skills/requirements-analyst/SKILL.md
+    reason: 参考需求确认环节，作为 software-rd 唯一强制保留的 gate。
+  - ref: ../dev-workflow-skills/skills/developer/SKILL.md
+    reason: 参考 TDD / implementation 流程，但不作为强制 gate。
+  - ref: ../dev-workflow-skills/skills/delivery-qa/SKILL.md
+    reason: 参考交付验证流程，但不作为强制 gate。
+intent:
+  summary: 创建一个软件研发 AI Lifeform，参考 dev-workflow-skills 的阶段化研发流程，并通过持续沟通继续调整。
+  raw_user_request: 做一个软件研发AI 生命体，参考 ../dev-workflow-skills/ 流程进行开发的研发AI 生命体 ，是参考，沟通时候，我们还可以调整
+  target_users: 人类软件项目 owner、技术负责人、开发者或需要 AI 协作推进研发工作的用户。
+conversation_state:
+  stage: draft_assets_and_handoff_created_for_review
+  paused: false
+  human_facing_summary: 用户已确认 software-rd、Forge workspace、owned-project full authority、只强制保留需求确认
+    gate，并采纳 Hermes per-project session；draft LifeformSpec、software-rd ContextPack、approval
+    record、Hermes projection 与 runtime handoff 已生成，learning/memory gate 仍按 approval-gated
+    默认策略保留为后续问题。
+  next_questions:
+  - oq-learning-memory
+  resume_prompt: 继续设计 software-rd Lifeform：审阅已生成的 draft canonical assets 与 Hermes
+    per-project session handoff；下一步确认 workspace memory / Lifeform memory / SkillSpec
+    evolution 的细粒度 gate，并根据 review disposition 调整 0.3 release evidence。
+turn_log:
+- id: turn-001
+  at: '2026-05-01T07:37:42Z'
+  actor: human
+  summary: Human 要求创建软件研发 AI Lifeform，并明确 ../dev-workflow-skills 只是参考，后续沟通中可以调整。
+  extracted_decisions:
+  - d1
+  - d2
+  - d3
+  extracted_open_questions:
+  - oq-runtime-surface
+  - oq-learning-memory
+- id: turn-002
+  at: '2026-05-01T08:59:15Z'
+  actor: human
+  summary: Human 确认 lifeform_id 使用 software-rd，workspace 使用 Forge 仓库；说明该 Lifeform
+    对归属它管理的项目有完全权限，不希望逐项确认；只需要强制保留需求确认环节；Hermes runtime surface 需要进一步解释后再决策。
+  extracted_decisions:
+  - d5
+  - d6
+  - d7
+  - d8
+  extracted_open_questions:
+  - oq-runtime-surface
+  - oq-learning-memory
+- id: turn-003
+  at: '2026-05-01T09:16:23Z'
+  actor: human
+  summary: Human 同意推荐方案 2，Hermes runtime surface 采用 per-project session。
+  extracted_decisions:
+  - d9
+  extracted_open_questions:
+  - oq-learning-memory
+workflow_reference:
+  source: ../dev-workflow-skills/
+  interpretation: 参考其阶段化研发方法，不把该 repo 的 skill pack 原样复制为 canonical SkillSpec。
+  stages_considered:
+  - workflow_router
+  - requirements_analyst
+  - acceptance_designer
+  - system_architect
+  - tech_lead
+  - developer_tdd
+  - test_engineer
+  - delivery_qa
+  - systematic_debugger
+  - security_auditor
+  - doc_guardian
+  - completion_verifier
+  - git_manager
+  - parallel_dispatcher
+  initial_adaptation:
+  - 只将需求确认作为强制 gate：任务执行前必须与 human 对齐目标、范围、非目标和验收口径。
+  - dev-workflow-skills 的 acceptance、architecture、TDD、E2E、security、completion verification
+    等流程作为可选参考，根据任务风险启用。
+  - 对归属 software-rd 管理的项目，默认允许直接改文件、运行命令、运行测试、维护文档、更新 git 工作流，不做逐项确认。
+  - 对不归属 software-rd 的项目、凭证、外部发布面或 Forge canonical 生命体资产演化，仍需遵守 Forge / Runtime 环境治理边界。
+question_set:
+- id: q1
+  topic: identity
+  question: 这个 Lifeform 的默认 id 和展示名是什么？
+  answer: Human confirmed `software-rd` as the Lifeform id. Display name remains `Software
+    R&D Lifeform` unless renamed later.
+  resolved: true
+- id: q2
+  topic: goal
+  question: 这个 Lifeform 要优化什么长期结果？
+  answer: 帮助人类在软件项目中持续完成需求澄清、设计、实现、测试、评审、交付和演进，并保留证据和可回滚路径。
+  resolved: true
+- id: q3
+  topic: reference_workflow
+  question: ../dev-workflow-skills 如何被使用？
+  answer: 作为流程参考和设计输入，不原样复制；只强制保留需求确认环节，其他步骤可在沟通中裁剪、合并或按风险启用。
+  resolved: true
+- id: q4
+  topic: workspace
+  question: 第一个样例 workspace 是 Forge 仓库还是一个通用软件项目？为什么需要问 workspace？
+  answer: Human confirmed the Forge repository as the first sample workspace. Workspace
+    是 Lifeform 绑定和管理的项目 / 仓库 / 领域；Forge 0.3 先用当前仓库做可验证样例，未来 software-rd 可以绑定到其他归属它管理的软件仓库。
+  resolved: true
+- id: q5
+  topic: runtime_surface
+  question: Hermes 侧希望呈现为一个长期 profile、一个 per-project session、还是每个任务单独启动的 runtime instance
+    handoff？
+  answer: 'Human accepted option 2: Hermes per-project session. Forge workspace uses
+    instance software-rd-for-forge; future owned repositories can have their own software-rd
+    per-project sessions.'
+  resolved: true
+- id: q6
+  topic: authority
+  question: 这个 Lifeform 的自动化边界是什么？
+  answer: Human confirmed software-rd has full permission inside projects that belong
+    to it and should not ask for per-action confirmation. External projects, credentials,
+    provider/runtime infrastructure and Forge canonical Lifeform asset evolution remain
+    governed by their owning policies.
+  resolved: true
+- id: q7
+  topic: mandatory_gates
+  question: dev-workflow-skills 中哪些 gate 必须强制保留？
+  answer: Human confirmed only requirements confirmation must be mandatory. Other
+    gates are optional references or risk-based aids.
+  resolved: true
+- id: q8
+  topic: learning_memory
+  question: 哪些研发经验可以进入 workspace memory？哪些必须先形成 proposal/disposition 才能成为长期 Lifeform
+    记忆或 SkillSpec？
+  answer: 暂采用 approval-gated 默认策略：workspace memory 可在 per-project session 内沉淀；Lifeform
+    memory、SkillSpec 和 template evolution 必须 proposal / disposition 后进入长期资产。后续仍可细化。
+  resolved: false
+question_backlog:
+- id: q-confirm-id
+  priority: must
+  status: answered
+  answer: 使用 `software-rd`。展示名默认保留 `Software R&D Lifeform`，后续可改。
+  question: 是否接受 `software-rd` 作为 lifeform_id？展示名用 `Software R&D Lifeform`，还是改为中文名
+    / 更具体的名字？
+  why_needed: canonical path、projection path 和 handoff 都依赖稳定 id。
+- id: q-workspace-scope
+  priority: must
+  status: answered
+  answer: 使用 Forge 仓库作为第一个 sample workspace。该问题用于确认 Lifeform 的绑定项目；Forge 未来可以把同一 Lifeform
+    绑定到其他 owned repositories。
+  question: 第一个 workspace 是否继续用 Forge 仓库，还是选择另一个真实软件项目作为样例？
+  why_needed: ContextPack、workspace attachment、multi-lifeform coexistence 和 validation
+    evidence 需要绑定 workspace。
+- id: q-autonomy-boundary
+  priority: must
+  status: answered
+  answer: 对归属 software-rd 管理的项目拥有完全权限，不需要逐项确认。
+  question: 默认允许 Lifeform 做到哪一步：只规划和建议，还是可以改文件、运行测试、提交 git commit？push / deploy 是否永远需要单独确认？
+  why_needed: tool_policy、approval boundary 和 Hermes handoff 必须可审阅。
+- id: q-workflow-strictness
+  priority: should
+  status: answered
+  answer: 只需要强制保留需求确认环节；其他 dev-workflow-skills gate 仅作为参考或按风险启用。
+  question: dev-workflow-skills 中哪些 gate 必须强制保留？例如 TDD、两阶段 review、progress/history、completion
+    verifier、security audit、E2E。
+  why_needed: workflow_spec 需要区分 must-run gates 和 risk-based optional gates。
+- id: q-runtime-surface
+  priority: must
+  status: answered
+  question: Hermes 侧希望呈现为一个长期 profile、一个 per-project session、还是每个任务单独启动的 runtime instance
+    handoff？
+  why_needed: Hermes projection、resume rules、memory scope 和运行边界需要明确运行表面。
+  answer: 采用 Hermes per-project session；Forge workspace instance id 为 software-rd-for-forge。
+- id: q-learning-memory
+  priority: should
+  status: deferred
+  question: 哪些研发经验可以进入 workspace memory？哪些必须先形成 proposal/disposition 才能成为长期 Lifeform
+    记忆或 SkillSpec？
+  why_needed: 0.2 RunRecord / proposal gate 需要延续到 0.3。
+  answer: 暂采用 approval-gated 默认策略：workspace memory 可在 per-project session 内沉淀；Lifeform
+    memory、SkillSpec 和 template evolution 必须 proposal / disposition 后进入长期资产。后续仍可细化。
+assumptions:
+- id: a1
+  status: confirmed_by_human
+  summary: 默认 lifeform_id 使用 `software-rd`。
+  can_be_changed_by: human
+- id: a2
+  status: confirmed_by_human
+  summary: 第一轮样例 workspace 使用当前 Forge 仓库；workspace 问题用于确认 Lifeform 绑定哪个 managed project，未来可适配其他
+    owned repositories。
+  can_be_changed_by: human
+- id: a3
+  status: inherited_from_release_disposition
+  summary: 0.3 release gate 不连接真实 Hermes，只验证 projection / handoff 文件。
+  evidence_refs:
+  - docs/releases/0.3/scope/open-questions.md
+  can_be_changed_by: release_scope_change
+- id: a4
+  status: confirmed_by_human
+  summary: dev-workflow-skills 是流程参考，不是直接导入的 canonical SkillSpec 集合；强制 gate 只保留需求确认。
+  can_be_changed_by: human
+- id: a5
+  status: superseded_by_draft_assets
+  summary: Hermes per-project session 已确认；draft canonical assets、ContextPack 和 Hermes
+    handoff 已创建为 0.3 sample evidence。
+  can_be_changed_by: human
+- id: a6
+  status: default_policy_until_human_refines
+  summary: workspace memory 可在 per-project session 内沉淀；Lifeform memory、SkillSpec 和
+    template evolution 仍需 proposal / disposition approval gate。
+  can_be_changed_by: human
+decisions:
+- id: d1
+  summary: 0.3 第一个 sample Lifeform 方向选择为软件研发 AI Lifeform。
+  rationale: Human 明确提出该方向，且它能复用 0.3 conversational creation path 验证 Forge 是否能持续沟通创建
+    Lifeform。
+  evidence_refs:
+  - docs/releases/0.3/scope/requirements.md
+- id: d2
+  summary: ../dev-workflow-skills 作为流程参考，而不是不可变输入。
+  rationale: Human 明确说明“是参考，沟通时候，我们还可以调整”；因此该 Lifeform 应采用 conversation-first 调整机制。
+  evidence_refs:
+  - docs/releases/0.3/scope/requirements.md
+- id: d3
+  summary: 软件研发 Lifeform 初始 runtime target 仍为 Hermes handoff。
+  rationale: 0.3 scope 已限定 Hermes-only Runtime Instance handoff，release validation
+    不依赖真实 Runtime credentials。
+  evidence_refs:
+  - docs/releases/0.3/scope/requirements.md
+  - docs/releases/0.3/tracks/02-hermes-runtime-instance/acceptance.md
+- id: d4
+  summary: 初始工作流采用 stage-based software delivery loop，但按任务风险调整深度。
+  rationale: dev-workflow-skills 的完整流程适合高风险或 release 级工作；human 已确认只将需求确认作为强制 gate，其他环节按风险启用。
+  evidence_refs:
+  - ../dev-workflow-skills/AGENT.md
+  - ../dev-workflow-skills/skills/workflow-protocol/SKILL.md
+  - ../dev-workflow-skills/skills/requirements-analyst/SKILL.md
+- id: d5
+  summary: '`software-rd` 被确认为 sample Lifeform id。'
+  rationale: Human 明确回复“就用 software-rd”。
+  evidence_refs:
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+- id: d6
+  summary: Forge 仓库被确认为第一个 sample workspace。
+  rationale: 0.3 需要一个可验证 workspace；human 已确认当前 Forge 仓库作为样例。workspace 问题用于确认绑定项目，因为同一
+    Lifeform 未来可以管理其他 owned repositories。
+  evidence_refs:
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+- id: d7
+  summary: software-rd 对归属它管理的项目拥有完全权限，不逐项请求确认。
+  rationale: Human 明确要求该 Lifeform 对归属它管理的项目有完全权限，不想要确认；这将体现在 tool / approval boundary
+    中。
+  evidence_refs:
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+- id: d8
+  summary: dev-workflow-skills 中只有需求确认 gate 是强制保留项。
+  rationale: Human 明确回复“只需要保留需求确认这个环节”；其他流程作为可选参考或按风险启用。
+  evidence_refs:
+  - ../dev-workflow-skills/skills/requirements-analyst/SKILL.md
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+- id: d9
+  summary: Hermes runtime surface 采用 per-project session。
+  rationale: Human 同意推荐方案 2；该方案匹配 owned-project full authority，并能隔离不同项目的上下文、权限和 memory。
+  evidence_refs:
+  - examples/design-sessions/software-rd-bootstrap/transcript.md
+open_questions:
+- id: oq-learning-memory
+  topic: memory_learning
+  question: 如何定义 workspace memory、lifeform memory、SkillSpec evolution 的 approval gate。
+  blocking: false
+  current_default: workspace memory per_project_session allowed; long-term Lifeform
+    memory / SkillSpec evolution requires proposal / disposition.
+draft_assets:
+- id: draft-lifeform-software-rd
+  asset_type: LifeformSpec
+  path: lifeforms/software-rd/lifeform.yaml
+  status: approved
+  source_decisions:
+  - d1
+  - d5
+  - d7
+  - d8
+  - d9
+- id: draft-context-pack-software-rd-forge
+  asset_type: ContextPack
+  path: workspaces/software/forge/software-rd-context-pack.yaml
+  status: approved
+  source_decisions:
+  - d6
+  - d7
+  - d9
+- id: draft-runtime-handoff-software-rd-forge
+  asset_type: RuntimeProjection
+  path: examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+  status: approved
+  source_decisions:
+  - d3
+  - d9
+draft_asset_plan:
+- id: planned-lifeform-software-rd
+  asset_type: LifeformSpec
+  path: lifeforms/software-rd/lifeform.yaml
+  status: applied
+- id: planned-context-pack-software-rd
+  asset_type: ContextPack
+  path: workspaces/software/forge/software-rd-context-pack.yaml
+  status: applied
+  depends_on_questions:
+  - oq-learning-memory
+- id: planned-hermes-handoff-software-rd
+  asset_type: RuntimeProjection
+  path: examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+  status: applied
+approval_state:
+  required: true
+  status: approved
+  approval_refs:
+  - examples/design-sessions/software-rd-bootstrap/approvals/approve-software-rd-draft.yaml
+evidence_refs:
+- docs/releases/0.3/scope/requirements.md
+- docs/releases/0.3/tracks/01-conversational-design-session/brief.md
+- docs/releases/0.3/tracks/01-conversational-design-session/acceptance.md
+- examples/design-sessions/software-rd-bootstrap/transcript.md
+- lifeforms/software-rd/lifeform.yaml
+- workspaces/software/forge/software-rd-context-pack.yaml
+- examples/design-sessions/software-rd-bootstrap/approvals/approve-software-rd-draft.yaml
+- examples/projections/hermes/software-rd/.forge/manifest.json
+- examples/runtime-instances/hermes/software-rd/instance-handoff.yaml
+status_history:
+- at: '2026-05-01T07:37:42Z'
+  actor: factory_architect
+  from: null
+  to: draft
+  reason: Created initial conversational design session draft for human-selected software
+    R&D Lifeform sample.
+- at: '2026-05-01T08:59:15Z'
+  actor: human
+  from: draft
+  to: draft
+  reason: Confirmed software-rd id, Forge workspace, full owned-project autonomy and
+    requirements-confirmation-only mandatory gate; requested explanation before choosing
+    Hermes runtime surface.
+- at: '2026-05-01T09:16:23Z'
+  actor: human
+  from: draft
+  to: approved
+  reason: Confirmed Hermes per-project session; draft canonical assets, ContextPack,
+    approval record and Runtime Instance handoff were created for 0.3 sample validation.

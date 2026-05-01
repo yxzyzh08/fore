@@ -10,6 +10,7 @@ Workspace:
 - id: forge
 - root: /home/cgs/github_projects/forge
 - documentation_profile: software-project-default
+- context_pack_id: forge-repo-context
 
 Governance:
 - high_risk_requires_approval: True

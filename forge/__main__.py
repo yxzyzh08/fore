@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .projection import compile_hermes_projection, validate_hermes_projection
 from .result_ingestion import validate_runtime_result
+from .runtime_instance import validate_runtime_instance_handoff
 from .validation import validate_canonical_assets
 
 
@@ -30,6 +31,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     result_parser = subparsers.add_parser("validate-result", help="Validate a governed runtime result record")
     result_parser.add_argument("path", type=Path)
+
+    runtime_instance_parser = subparsers.add_parser("validate-runtime-instance", help="Validate a Runtime Instance handoff")
+    runtime_instance_parser.add_argument("runtime", choices=("hermes",))
+    runtime_instance_parser.add_argument("path", type=Path)
     return parser
 
 
@@ -52,6 +57,11 @@ def main() -> int:
         return 0 if result.ok else 1
     if args.command == "validate-result":
         result = validate_runtime_result(args.path)
+        stream = sys.stdout if result.ok else sys.stderr
+        print(result.format(), file=stream)
+        return 0 if result.ok else 1
+    if args.command == "validate-runtime-instance":
+        result = validate_runtime_instance_handoff(args.runtime, args.path)
         stream = sys.stdout if result.ok else sys.stderr
         print(result.format(), file=stream)
         return 0 if result.ok else 1
