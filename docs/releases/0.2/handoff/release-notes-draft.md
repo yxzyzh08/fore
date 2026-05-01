@@ -2,7 +2,7 @@
 
 ## Status
 
-Human scope confirmed: Option A `Runtime Result Ingestion Sample`. Requirements baseline has been stabilized as `F0.2-*`; requirements review / disposition is the next gate before implementation.
+Human scope confirmed: Option A `Runtime Result Ingestion Sample`. Requirements baseline has been stabilized as `F0.2-*`; Runtime Result Ingestion implementation and implementation review / disposition are complete.
 
 ## Draft Highlights For Confirmed Runtime Result Ingestion Scope
 

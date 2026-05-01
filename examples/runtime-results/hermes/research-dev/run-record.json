@@ -1,0 +1,93 @@
+{
+  "record_type": "RunRecord",
+  "id": "run-2026-05-01-research-dev-runtime-result-ingestion-sample",
+  "created_at": "2026-05-01T14:18:00Z",
+  "source_kind": "simulated_hermes_output",
+  "lifeform": {
+    "id": "research-dev",
+    "version": "0.1.0"
+  },
+  "workspace": {
+    "id": "forge",
+    "root": "/home/cgs/github_projects/forge"
+  },
+  "runtime": {
+    "target": "hermes",
+    "session_id": "sim-hermes-session-2026-05-01-runtime-result-ingestion",
+    "executor_summary": [
+      "codex_executor produced a deterministic validation slice for Runtime Result Ingestion",
+      "claude-reviewer remains a review gate, not a runtime source"
+    ]
+  },
+  "projection": {
+    "projection_id": "hermes-research-dev-0.1",
+    "manifest_ref": "examples/projections/hermes/research-dev/.forge/manifest.json",
+    "source_provenance": [
+      {
+        "path": "lifeforms/research-dev/lifeform.yaml",
+        "checksum": "sha256:2abcebf8de056e549a626560b50d41f264752183fea2cb25b490511085773b26"
+      },
+      {
+        "path": "workspaces/software/forge/workspace.yaml",
+        "checksum": "sha256:fc5d7121fe12fd4536a8a869c78b2eb766094bdaed5a7fa91794cacdde44c54a"
+      },
+      {
+        "path": "workspaces/software/forge/context-pack.yaml",
+        "checksum": "sha256:ee13d8f295211309011cfd7080f2958b7a70c4cc7bfec6403a045fc61a52e37e"
+      }
+    ]
+  },
+  "task": {
+    "task_contract_id": "forge-0.2-track-01-runtime-result-ingestion-sample",
+    "input_summary": "Continue Forge 0.2 development by implementing the Runtime Result Ingestion Sample after stable requirements baseline review.",
+    "scope": [
+      "Define Runtime Result Ingestion concept and RunRecord schema",
+      "Create a simulated Hermes run result for research-dev",
+      "Validate schema, canonical refs, projection provenance and proposal approval gate"
+    ],
+    "acceptance_criteria": [
+      "validate-result passes for the sample RunRecord",
+      "negative tests cover missing refs, schema failure, provenance mismatch and approval gate failure",
+      "validation does not write canonical assets"
+    ]
+  },
+  "result": {
+    "status": "completed",
+    "summary": "The simulated Hermes output is normalized into a governed RunRecord and linked to proposal/disposition examples without mutating canonical assets.",
+    "artifacts": [
+      {
+        "kind": "concept_doc",
+        "ref": "docs/concepts/runtime-result-ingestion.md",
+        "description": "Canonical concept for runtime result ingestion boundaries and lifecycle"
+      },
+      {
+        "kind": "schema",
+        "ref": "schemas/run-record.schema.json",
+        "description": "Minimal RunRecord JSON Schema"
+      },
+      {
+        "kind": "proposal_example",
+        "ref": "examples/runtime-results/hermes/research-dev/proposals/context-pack-evolution-proposal.yaml",
+        "description": "Approval-gated ContextPack evolution proposal example"
+      }
+    ],
+    "errors": [],
+    "warnings": [
+      "Sample source is simulated Hermes output and is not a real Hermes Runtime bridge",
+      "CaseRecord remains future direction for service_workflow standby lifeforms"
+    ]
+  },
+  "proposed_follow_up": [
+    {
+      "kind": "ContextPackEvolutionProposal",
+      "summary": "Record Runtime Result Ingestion as a workspace-scoped learning signal for future Forge release planning.",
+      "proposal_ref": "examples/runtime-results/hermes/research-dev/proposals/context-pack-evolution-proposal.yaml"
+    }
+  ],
+  "governance": {
+    "record_is_canonical_source": false,
+    "approval_required_for_long_term_assets": true,
+    "canonical_changes_applied": false,
+    "disposition_ref": "examples/runtime-results/hermes/research-dev/dispositions/approve-or-defer-example.yaml"
+  }
+}

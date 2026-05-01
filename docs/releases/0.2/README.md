@@ -1,6 +1,6 @@
 # Forge 0.2 Release Package
 
-Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完成 human scope confirmation：0.2 primary slice 固定为 Option A `Runtime Result Ingestion Sample`。当前 requirements baseline 已收敛为 stable `F0.2-*` IDs，requirements review / disposition 已完成，可进入 Runtime Result Ingestion implementation。
+Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完成 human scope confirmation：0.2 primary slice 固定为 Option A `Runtime Result Ingestion Sample`。当前 requirements baseline 已收敛为 stable `F0.2-*` IDs，requirements review / disposition 与 Runtime Result Ingestion implementation review / disposition 均已完成。
 
 ## Release Intent
 
@@ -8,9 +8,9 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完
 
 ## Scope Confirmation Status
 
-- Status：`requirements-baseline-review-complete-ready-for-implementation`
+- Status：`runtime-result-ingestion-review-complete`
 - Human decision：已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。
-- Current next gate：进入 Runtime Result Ingestion implementation。
+- Current next gate：人工 sign-off / tag / release notes 发布流程。
 
 ## Navigation
 
@@ -21,7 +21,7 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完
 - `scope/non-goals.md`：0.2 明确不做的事项。
 - `scope/open-questions.md`：已关闭 implementation blockers，剩余问题均为 non-blocking carryover / design direction。
 - `tracks/00-scope-confirmation/`：scope 确认、requirements baseline 和 requirements review gate。
-- `tracks/01-runtime-result-ingestion/`：confirmed primary slice：Runtime Result Ingestion Sample；implementation 尚未开始。
+- `tracks/01-runtime-result-ingestion/`：confirmed primary slice：Runtime Result Ingestion Sample；implementation 和 review / disposition 已完成。
 - `tracks/02-openclaw-adapter-prototype/`：carryover scaffold，OpenClaw Adapter prototype 不在 0.2 release gate 内。
 - `tracks/03-forge-design-cli/`：carryover scaffold，`forge design <lifeform>` minimal CLI 不在 0.2 release gate 内。
 - `acceptance/checklist.md`：按 stable `F0.2-*` IDs 追踪验收条件、验证方法、证据路径和状态。
@@ -33,4 +33,4 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完
 
 ## Rule
 
-0.2 release package 已完成 human scope confirmation、stable requirements baseline 和 requirements review / disposition，但 implementation evidence 仍为 pending。下一步进入 Runtime Result Ingestion implementation；不要扩大到 OpenClaw Adapter、`forge design` CLI 或真实 Hermes Runtime bridge。
+0.2 release package 已完成 human scope confirmation、stable requirements baseline、requirements review / disposition、Runtime Result Ingestion implementation 和 implementation review / disposition。下一步只做 release sign-off / tag / release notes 发布；不要扩大到 OpenClaw Adapter、`forge design` CLI 或真实 Hermes Runtime bridge。

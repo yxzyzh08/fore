@@ -1,0 +1,31 @@
+id: proposal-2026-05-01-runtime-result-ingestion-context-pack
+source_run_record_id: run-2026-05-01-research-dev-runtime-result-ingestion-sample
+proposal_type: ContextPackEvolutionProposal
+target_asset_type: ContextPack
+target_asset_ref: workspaces/software/forge/context-pack.yaml
+requires_human_approval: true
+status: proposed
+proposer: research-dev
+proposed_at: "2026-05-01T14:18:00Z"
+summary: Record Runtime Result Ingestion as a reusable workspace learning signal after human approval.
+rationale: >-
+  The run produced a deterministic validation path that may become part of the
+  Forge workspace context after review, but the RunRecord itself is evidence and
+  must not directly mutate long-term ContextPack content.
+runtime_result_provenance_refs:
+  - examples/runtime-results/hermes/research-dev/run-record.json
+  - examples/projections/hermes/research-dev/.forge/manifest.json
+proposed_evolution_refs:
+  - workspaces/software/forge/context-pack.yaml
+allowed_source_fields:
+  - result.summary
+  - result.warnings
+  - proposed_follow_up.summary
+evidence_only_fields:
+  - runtime.session_id
+  - runtime.executor_summary
+  - projection.source_provenance
+risk_notes:
+  - Approval-free persistence would collapse Forge governance into runtime side effects.
+  - Workspace-scoped learning should avoid becoming a global template until repeated runs justify it.
+rollback_path: Revert the approved ContextPack diff and keep the RunRecord as historical evidence only.

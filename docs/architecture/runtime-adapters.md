@@ -148,18 +148,16 @@ Hermes Runtime Context:
 
 Forge v1 不要求 Hermes 或 OpenClaw core hard dependency Forge。Forge Adapter 应优先读取 Runtime 已有数据：session export、trajectory export、task state、gateway log、agent log、最终回复、工具调用摘要和人工反馈。
 
-`RunRecord` 至少包含：
+0.2 的 `RunRecord` canonical shape 由 `schemas/run-record.schema.json` 和 `docs/concepts/runtime-result-ingestion.md` 定义。Runtime Adapter 或 sample importer 至少要能表达：
 
-- `lifeform_id`
-- `workspace_id`
-- `task_contract_id` 或 `case_id`
-- `runtime`
-- `session_id` 或 `session_key`
-- `status`
-- `final_result_summary`
-- `tool_or_executor_summary`
-- `human_feedback`
-- `raw_artifact_refs`
+- `lifeform`：canonical Lifeform id / version。
+- `workspace`：Workspace id / root。
+- `runtime`：Runtime target、session id 和 Executor 摘要。
+- `projection`：runtime projection manifest ref 和 source provenance。
+- `task`：task contract summary、scope 和 acceptance criteria。
+- `result`：status、summary、artifacts、errors 和 warnings。
+- `proposed_follow_up`：approval-gated evolution proposal refs。
+- `governance`：record 不是 canonical source，长期资产变更需要 human approval，validation 不应用 canonical changes。
 
 Forge 不应把原始 Runtime log 直接等同于长期记忆。Runtime Result Ingestion 应生成受治理的 `RunRecord`，并将原始日志作为可追溯证据保存或引用。
 

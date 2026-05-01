@@ -4,26 +4,20 @@ Forge 的学习不是让 Runtime 或 Executor 直接修改长期资产，而是�
 
 ## Records
 
-`RunRecord` 是通用运行记录，表示一次任务、事件或会话的结果。`CaseRecord` 是 `service_workflow` 中面向投诉、工单、销售线索等业务 case 的特化记录。
+`RunRecord` 是通用运行记录，表示一次 finite task / session / trajectory 的结果。0.2 的 canonical shape 由 `schemas/run-record.schema.json` 和 `docs/concepts/runtime-result-ingestion.md` 定义；本文件只保留产品层语义摘要，避免形成第二套字段事实源。
 
-```yaml
-run_record:
-  lifeform_id: research-dev
-  workspace_id: forge
-  task_contract_id: task-2026-04-30-001
-  runtime: hermes
-  session_id: session-abc
-  status: completed
-  final_result_summary: PRD 已瘦身并拆分 concept docs
-  tool_or_executor_summary:
-    - codex_executor: generated docs
-  human_feedback:
-    rating: accepted
-  raw_artifact_refs:
-    - ~/.hermes/sessions/session-abc.json
-```
+最小 `RunRecord` 语义包括：
 
-`CaseRecord` 可以额外包含客户、工单、严重程度、升级记录、响应 SLA、最终处理状态等业务字段。
+- `lifeform`：引用 canonical Lifeform id / version。
+- `workspace`：引用 Workspace id / root。
+- `runtime`：记录 Runtime target、session id 和 Executor 摘要；Executor 不是 Runtime。
+- `projection`：引用 runtime projection manifest 和 canonical source provenance。
+- `task`：记录 task contract summary、scope 和 acceptance criteria。
+- `result`：记录 status、summary、artifacts、errors 和 warnings。
+- `proposed_follow_up`：指向 approval-gated evolution proposal。
+- `governance`：声明 record 不是 canonical source，长期资产变更需要 human approval，validation 不应用 canonical changes。
+
+`CaseRecord` 是 `service_workflow` 中面向投诉、工单、销售线索等业务 case 的后续特化记录，可额外包含客户、工单、严重程度、升级记录、响应 SLA、最终处理状态等业务字段。0.2 只实现 `RunRecord`；`CaseRecord` 不进入 0.2 Must Have schema / sample / validation。
 
 ## Proposal Types
 

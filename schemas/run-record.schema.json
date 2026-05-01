@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/run-record.schema.json",
+  "title": "Forge RunRecord",
+  "type": "object",
+  "required": [
+    "record_type",
+    "id",
+    "created_at",
+    "source_kind",
+    "lifeform",
+    "workspace",
+    "runtime",
+    "projection",
+    "task",
+    "result",
+    "proposed_follow_up",
+    "governance"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "RunRecord"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^run-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": ["simulated_hermes_output", "runtime_export"]
+    },
+    "lifeform": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "workspace": {
+      "type": "object",
+      "required": ["id", "root"],
+      "properties": {
+        "id": {"type": "string"},
+        "root": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["target", "session_id", "executor_summary"],
+      "properties": {
+        "target": {"type": "string"},
+        "session_id": {"type": "string"},
+        "executor_summary": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    },
+    "projection": {
+      "type": "object",
+      "required": ["projection_id", "manifest_ref", "source_provenance"],
+      "properties": {
+        "projection_id": {"type": "string"},
+        "manifest_ref": {"type": "string"},
+        "source_provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "checksum"],
+            "properties": {
+              "path": {"type": "string"},
+              "checksum": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "task": {
+      "type": "object",
+      "required": ["task_contract_id", "input_summary", "scope", "acceptance_criteria"],
+      "properties": {
+        "task_contract_id": {"type": "string"},
+        "input_summary": {"type": "string"},
+        "scope": {"type": "array", "items": {"type": "string"}},
+        "acceptance_criteria": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "result": {
+      "type": "object",
+      "required": ["status", "summary", "artifacts", "errors", "warnings"],
+      "properties": {
+        "status": {"type": "string", "enum": ["completed", "failed", "cancelled"]},
+        "summary": {"type": "string"},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "ref", "description"],
+            "properties": {
+              "kind": {"type": "string"},
+              "ref": {"type": "string"},
+              "description": {"type": "string"},
+              "intentionally_external": {"type": "boolean"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "errors": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "proposed_follow_up": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "summary", "proposal_ref"],
+        "properties": {
+          "kind": {"type": "string"},
+          "summary": {"type": "string"},
+          "proposal_ref": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "record_is_canonical_source",
+        "approval_required_for_long_term_assets",
+        "canonical_changes_applied",
+        "disposition_ref"
+      ],
+      "properties": {
+        "record_is_canonical_source": {"const": false},
+        "approval_required_for_long_term_assets": {"const": true},
+        "canonical_changes_applied": {"const": false},
+        "disposition_ref": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

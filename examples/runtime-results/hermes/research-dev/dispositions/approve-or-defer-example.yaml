@@ -1,0 +1,22 @@
+id: disposition-2026-05-01-runtime-result-ingestion-context-pack
+related_run_record_id: run-2026-05-01-research-dev-runtime-result-ingestion-sample
+proposal_ref: examples/runtime-results/hermes/research-dev/proposals/context-pack-evolution-proposal.yaml
+asset_ref: workspaces/software/forge/context-pack.yaml
+change_type: context_pack_evolution
+proposer: research-dev
+approver: human
+status: deferred
+proposed_at: "2026-05-01T14:18:00Z"
+decided_at: null
+rationale: >-
+  The sample proves the approval-gated path, but no long-term ContextPack change
+  is applied during 0.2 validation-only ingestion.
+canonical_changes_applied: false
+runtime_result_provenance_refs:
+  - examples/runtime-results/hermes/research-dev/run-record.json
+proposed_evolution_refs:
+  - workspaces/software/forge/context-pack.yaml
+evidence_refs:
+  - docs/concepts/runtime-result-ingestion.md
+  - schemas/run-record.schema.json
+  - tests/test_runtime_result_ingestion.py

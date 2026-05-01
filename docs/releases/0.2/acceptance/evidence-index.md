@@ -6,15 +6,15 @@
 
 | Requirement | Baseline Evidence | Implementation Evidence | Status | Last Updated |
 | --- | --- | --- | --- | --- |
-| `F0.2-REQ-1` | `docs/releases/0.2/scope/requirements.md` defines Runtime Result Ingestion concept obligations and `RunRecord`/`CaseRecord` boundary | Pending: `docs/concepts/runtime-result-ingestion.md` | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-REQ-2` | `scope/requirements.md` fixes `schemas/run-record.schema.json` and `examples/runtime-results/hermes/research-dev/run-record.json` as target evidence | Pending: schema + example runtime result | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-REQ-3` | `scope/requirements.md` fixes CLI as `python3 -m forge validate-result <path>` | Pending: `forge/result_ingestion.py`、CLI implementation、unit tests、captured validation run | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-REQ-4` | `scope/requirements.md` defines approval-gated proposal / disposition requirements | Pending: proposal / disposition examples and negative validation tests | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-REQ-5` | `acceptance/checklist.md`、`acceptance/evidence-index.md`、Track 00 baseline docs、`docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-requirements/2026-05-01-disposition.md` | Pending: implementation review and captured run | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-XREQ-1` | `scope/requirements.md` preserves Forge / Runtime / Executor boundary | Pending: implementation docs and review evidence | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-XREQ-2` | `scope/requirements.md` preserves approval-gated learning boundary | Pending: proposal / disposition examples and validation negative tests | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-XREQ-3` | `scope/requirements.md` separates scaffold, canonical, projection and result validation commands | Pending: `validate-result` CLI output and tests | Baseline Complete / Implementation Pending | 2026-05-01 |
-| `F0.2-XREQ-4` | `docs/releases/0.2/tracks/00-scope-confirmation/`、`docs/reviews/release/0.2-scope-draft/`、`docs/reviews/release/0.2-handoff/`、`docs/reviews/release/0.2-requirements/`、`progress.md`、`progress-history.md` | Pending: implementation review | Baseline Complete / Implementation Pending | 2026-05-01 |
+| `F0.2-REQ-1` | `docs/releases/0.2/scope/requirements.md` defines Runtime Result Ingestion concept obligations and `RunRecord`/`CaseRecord` boundary | `docs/concepts/runtime-result-ingestion.md` | Complete | 2026-05-01 |
+| `F0.2-REQ-2` | `scope/requirements.md` fixes `schemas/run-record.schema.json` and `examples/runtime-results/hermes/research-dev/run-record.json` as target evidence | `schemas/run-record.schema.json`、`examples/runtime-results/hermes/research-dev/run-record.json` | Complete | 2026-05-01 |
+| `F0.2-REQ-3` | `scope/requirements.md` fixes CLI as `python3 -m forge validate-result <path>` | `forge/result_ingestion.py`、`forge/__main__.py`、`tests/test_runtime_result_ingestion.py`、`examples/validation-runs/2026-05-01-runtime-result-ingestion.txt` | Complete | 2026-05-01 |
+| `F0.2-REQ-4` | `scope/requirements.md` defines approval-gated proposal / disposition requirements | `examples/runtime-results/hermes/research-dev/proposals/context-pack-evolution-proposal.yaml`、`examples/runtime-results/hermes/research-dev/dispositions/approve-or-defer-example.yaml`、`tests/test_runtime_result_ingestion.py` | Complete | 2026-05-01 |
+| `F0.2-REQ-5` | `acceptance/checklist.md`、`acceptance/evidence-index.md`、Track 00 baseline docs、`docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-requirements/2026-05-01-disposition.md` | Track 01 docs、captured validation run、`docs/reviews/release/0.2-runtime-result-ingestion/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-runtime-result-ingestion/2026-05-01-disposition.md`、scaffold validator updates | Complete | 2026-05-01 |
+| `F0.2-XREQ-1` | `scope/requirements.md` preserves Forge / Runtime / Executor boundary | `docs/concepts/runtime-result-ingestion.md`、`examples/runtime-results/hermes/research-dev/run-record.json` | Complete | 2026-05-01 |
+| `F0.2-XREQ-2` | `scope/requirements.md` preserves approval-gated learning boundary | Proposal / disposition examples plus approval gate negative test in `tests/test_runtime_result_ingestion.py` | Complete | 2026-05-01 |
+| `F0.2-XREQ-3` | `scope/requirements.md` separates scaffold, canonical, projection and result validation commands | `python3 -m forge validate-result examples/runtime-results/hermes/research-dev/run-record.json` captured in `examples/validation-runs/2026-05-01-runtime-result-ingestion.txt`; runtime result unit tests pass | Complete | 2026-05-01 |
+| `F0.2-XREQ-4` | `docs/releases/0.2/tracks/00-scope-confirmation/`、`docs/reviews/release/0.2-scope-draft/`、`docs/reviews/release/0.2-handoff/`、`docs/reviews/release/0.2-requirements/`、`progress.md`、`progress-history.md` | `docs/reviews/release/0.2-runtime-result-ingestion/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-runtime-result-ingestion/2026-05-01-disposition.md`、progress files、scaffold validator | Complete | 2026-05-01 |
 
 ## Current Baseline Evidence Files
 
@@ -28,17 +28,21 @@
 - Requirements baseline review：`docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`，结论 `Ready with changes`。
 - Requirements review disposition：`docs/reviews/release/0.2-requirements/2026-05-01-disposition.md`，NB-1 到 NB-10 已采纳并应用。
 
+## Current Implementation Evidence Files
+
+- Concept：`docs/concepts/runtime-result-ingestion.md`。
+- Schema：`schemas/run-record.schema.json`。
+- Sample RunRecord：`examples/runtime-results/hermes/research-dev/run-record.json`。
+- Proposal example：`examples/runtime-results/hermes/research-dev/proposals/context-pack-evolution-proposal.yaml`。
+- Disposition example：`examples/runtime-results/hermes/research-dev/dispositions/approve-or-defer-example.yaml`。
+- Validator library：`forge/result_ingestion.py`。
+- CLI entry：`forge/__main__.py` exposes `validate-result`。
+- Tests：`tests/test_runtime_result_ingestion.py`。
+- Captured run：`examples/validation-runs/2026-05-01-runtime-result-ingestion.txt`。
+
 ## Pending Implementation Evidence
 
-- `docs/concepts/runtime-result-ingestion.md`。
-- `schemas/run-record.schema.json`。
-- `examples/runtime-results/hermes/research-dev/run-record.json`。
-- Proposal example under `examples/runtime-results/hermes/research-dev/proposals/`。
-- Disposition example under `examples/runtime-results/hermes/research-dev/dispositions/`。
-- `forge/result_ingestion.py` and `forge/__main__.py` CLI updates。
-- `tests/test_runtime_result_ingestion.py`。
-- Captured run：`examples/validation-runs/<date>-runtime-result-ingestion.txt`。
-- Implementation review artifacts under `docs/reviews/release/0.2-runtime-result-ingestion/` or equivalent `docs/reviews/` path。
+- 无 pending implementation evidence；后续只保留 release sign-off / tag / release notes 发布流程。
 
 ## Evidence Change Log
 
@@ -46,3 +50,7 @@
 | --- | --- | --- |
 | 2026-05-01 | `F0.2-REQ-1` / `F0.2-REQ-2` / `F0.2-REQ-3` / `F0.2-REQ-4` | Human confirmed Option A `Runtime Result Ingestion Sample`; stable baseline fixes `RunRecord` as Must Have, `validate-result` as CLI entry, simulated Hermes output as example source, and approval-gated proposal as governance bridge. |
 | 2026-05-01 | `F0.2-REQ-5` / `F0.2-XREQ-4` | Acceptance checklist and evidence index now track stable `F0.2-*` IDs; requirements review returned `Ready with changes` and disposition applied NB-1 to NB-10. |
+| 2026-05-01 | `F0.2-REQ-1` / `F0.2-XREQ-1` | Added Runtime Result Ingestion concept defining `RunRecord` lifecycle, `CaseRecord` future direction, validation-only boundary, and Forge / Runtime / Executor separation. |
+| 2026-05-01 | `F0.2-REQ-2` / `F0.2-REQ-3` / `F0.2-XREQ-3` | Added `RunRecord` schema, sample record, `validate-result` library/CLI, runtime result unit tests, and captured validation run. |
+| 2026-05-01 | `F0.2-REQ-4` / `F0.2-XREQ-2` | Added proposal / disposition examples and negative approval-gate validation coverage; canonical changes remain unapplied. |
+| 2026-05-01 | `F0.2-REQ-5` / `F0.2-XREQ-4` | Runtime Result Ingestion implementation review returned `PASS_WITH_MINOR`; disposition applied I1/I2 and m2-m7 hardening, closed review/progress/evidence/scaffold lifecycle. |

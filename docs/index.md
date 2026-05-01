@@ -9,6 +9,7 @@
 
 - `docs/concepts/lifeform-spec.md`：LifeformSpec 字段语义、charter、policy 和 Task Contract。
 - `docs/concepts/lifeform-design-session.md`：LifeformDesignSession 字段、状态机、Factory Architect 问题集、approval record 和恢复规则。
+- `docs/concepts/runtime-result-ingestion.md`：Runtime Result Ingestion、`RunRecord` lifecycle、proposal gate 和 validation-only boundary。
 - `docs/concepts/workflow-spec.md`：task_workflow、service_workflow、actor、node、gate 和 validation expectations。
 - `docs/concepts/skill-spec.md`：SkillSpec、SkillProposal、projection 和治理规则。
 - `docs/concepts/context-pack.md`：ContextPack、WorkspaceDocumentationProfile、projection 和 drift detection。
@@ -25,7 +26,7 @@
 - `docs/reviews/prd/forge-prd/`：Forge PRD 的评审生命周期记录。
 - `docs/releases/`：每个产品版本的发布文档包，记录版本目标、requirements、PRD delta、工作切片、验收证据和 handoff；review artifacts 统一保存在 `docs/reviews/`。
 - `docs/releases/0.1/`：Forge 0.1 的当前发布文档包。
-- `docs/releases/0.2/`：Forge 0.2 的 release package；Human 已确认 Runtime Result Ingestion Sample，requirements baseline 已收敛为 stable `F0.2-*`。
+- `docs/releases/0.2/`：Forge 0.2 的 release package；Runtime Result Ingestion implementation 和 review / disposition 已完成。
 
 ## Working Areas
 

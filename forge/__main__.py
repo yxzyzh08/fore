@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .projection import compile_hermes_projection, validate_hermes_projection
+from .result_ingestion import validate_runtime_result
 from .validation import validate_canonical_assets
 
 
@@ -26,6 +27,9 @@ def build_parser() -> argparse.ArgumentParser:
     projection_parser = subparsers.add_parser("validate-projection", help="Validate generated runtime projections")
     projection_parser.add_argument("runtime", choices=("hermes",))
     projection_parser.add_argument("output_dir", type=Path)
+
+    result_parser = subparsers.add_parser("validate-result", help="Validate a governed runtime result record")
+    result_parser.add_argument("path", type=Path)
     return parser
 
 
@@ -43,6 +47,11 @@ def main() -> int:
         return 0 if result.ok else 1
     if args.command == "validate-projection":
         result = validate_hermes_projection(args.output_dir)
+        stream = sys.stdout if result.ok else sys.stderr
+        print(result.format(), file=stream)
+        return 0 if result.ok else 1
+    if args.command == "validate-result":
+        result = validate_runtime_result(args.path)
         stream = sys.stdout if result.ok else sys.stderr
         print(result.format(), file=stream)
         return 0 if result.ok else 1

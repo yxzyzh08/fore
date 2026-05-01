@@ -12,7 +12,7 @@ Forge 是 AI 生命体工厂和控制平面，用于定义、生成、治理、�
 - `docs/architecture/`：Runtime Adapter、repo layout 和工程边界。
 - `docs/decisions/`：阶段性产品和架构决策。
 - `docs/runbooks/forge-0.1-self-bootstrap.md`：使用 0.1 继续自举开发 Forge 的操作手册。
-- `docs/releases/0.2/`：0.2 release package；Human 已确认 Runtime Result Ingestion Sample，requirements baseline 已收敛为 stable `F0.2-*`。
+- `docs/releases/0.2/`：0.2 release package；Runtime Result Ingestion implementation 和 review / disposition 已完成。
 
 ## Bootstrap Validation
 
@@ -36,3 +36,11 @@ python3 -m forge validate-projection hermes build/hermes/research-dev
 ```
 
 默认生成路径是 `build/hermes/research-dev/`；提交的样例 projection 位于 `examples/projections/hermes/research-dev/`，只作为 review / docs / tests 证据。
+
+## Runtime Result Ingestion
+
+```bash
+python3 -m forge validate-result examples/runtime-results/hermes/research-dev/run-record.json
+```
+
+该入口校验 0.2 sample `RunRecord` 的 schema、canonical refs、Hermes projection provenance 和 approval-gated proposal boundary；它只做 validation，不写入 canonical assets。
