@@ -1,11 +1,11 @@
 # Forge 0.2 Draft Non-Goals
 
-0.2 应选择一个 primary slice，不一次性实现所有 0.1 carryover。
+0.2 已选择 Option A `Runtime Result Ingestion Sample` 作为 primary slice，不一次性实现所有 0.1 carryover。
 
 ## Product Non-Goals
 
 - 不实现完整多用户 Cloud Service。
-- 不实现 Web/TUI 产品界面，除非 human 明确把 0.2 scope 改为 UI slice。
+- 不实现 Web/TUI 产品界面。
 - 不实现完整 marketplace、template catalog 或 lifeform sharing。
 
 ## Runtime Non-Goals
@@ -13,7 +13,7 @@
 - 不实现完整 Runtime。
 - 不把 Forge CLI 解释为 Runtime。
 - 不把 Claude Code / Codex 作为一等 Runtime。
-- 如果 0.2 选择 Runtime Result Ingestion，则不同时实现 OpenClaw Adapter prototype。
+- 不同时实现 OpenClaw Adapter prototype。
 
 ## Governance Non-Goals
 

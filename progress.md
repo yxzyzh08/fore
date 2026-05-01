@@ -1,9 +1,9 @@
 ---
 title: Forge 项目进度
-current_stage: release-gate
-current_release: 0.1
+current_stage: requirements-baseline-prep
+current_release: 0.2
 status: active
-last_updated: "2026-05-01T13:18"
+last_updated: "2026-05-01T13:37"
 ---
 
 ## 0.1 当前状态
@@ -26,18 +26,19 @@ last_updated: "2026-05-01T13:18"
 ## 0.1 下一步
 
 1. 0.1 release gate 可签出；如需正式发布，执行人工 sign-off / tag / release note 发布流程。
-2. 0.2 已创建 scope confirmation 草案；等待 human 确认 primary slice。
+2. 0.2 已完成 human scope confirmation；下一步进入 stable requirements baseline 收敛和 requirements review / disposition。
 
 ## 0.2 当前状态
 
 | 阶段 | 状态 | 关键产物 |
 |------|------|----------|
-| Scope confirmation | awaiting-human-scope-confirmation | `docs/releases/0.2/` 已创建 draft release package；`scope/options.md` 推荐 Option A：Runtime Result Ingestion Sample |
+| Scope confirmation | human-scope-confirmed-pending-requirements-baseline | Human 已确认 Option A `Runtime Result Ingestion Sample`；`docs/releases/0.2/handoff/new-session-execution.md` 已记录新 session 执行交接 |
 | 0.1 自举操作手册 | completed | `docs/runbooks/forge-0.1-self-bootstrap.md` 已说明 0.1 日常自举开发、validation、projection、review、progress 和 git discipline |
+| Requirements baseline | next | 下一步把 `docs/releases/0.2/scope/requirements.md` 从 draft 收敛为 stable `F0.2-*` baseline，并完成 Claude Code requirements review / disposition |
 
 ## 最新验证 / 评审
 
-- `python3 scripts/validate_scaffold.py` 通过于 2026-05-01，检查 95 个 expected files 和 JSON schema syntax。
+- `python3 scripts/validate_scaffold.py` 通过于 2026-05-01，最新检查 133 个 expected files 和 JSON schema syntax。
 - `python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection -v` 通过，34 个 tests OK。
 - `python3 -m forge validate research-dev --workspace forge` 通过，输出 `Canonical asset validation passed.`
 - `python3 -m forge validate-projection hermes examples/projections/hermes/research-dev` 通过，输出 `Hermes projection validation passed.`
@@ -49,6 +50,7 @@ last_updated: "2026-05-01T13:18"
 - Hermes projection review：`docs/reviews/release/0.1-hermes-projection/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
 - Release-gate sweep review：`docs/reviews/release/0.1-release-gate/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
 - 0.2 scope draft review：`docs/reviews/release/0.2-scope-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已处理并应用。
+- 0.2 handoff review：`docs/reviews/release/0.2-handoff/2026-05-01-claude-opus-4.7-review.md`，初始结论 `BLOCKED`；`2026-05-01-disposition.md` 已处理 B1/B2/B3 和 M1-M6，交接文档可用于新 session。
 
 ---
 

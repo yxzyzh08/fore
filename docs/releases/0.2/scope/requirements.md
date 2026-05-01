@@ -2,11 +2,11 @@
 
 ## Status
 
-本文件是 0.2 scope confirmation 前的 draft requirements，不是已冻结 baseline。Human 确认 primary slice 后，本文应收敛为稳定 `F0.2-*` requirement baseline，并接受 Claude Code read-only review。
+Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。本文件仍是 requirements baseline 收敛前的 draft；下一阶段应将本文改为 stable `F0.2-*` baseline，并接受 Claude Code read-only review。
 
-## Draft Primary Recommendation
+## Confirmed Primary Slice
 
-推荐 0.2 primary slice：Runtime Result Ingestion Sample。
+0.2 primary slice：Runtime Result Ingestion Sample。
 
 ## Draft Requirement ID Scheme
 
@@ -15,7 +15,7 @@
 - `F0.2-SHOULD-*`：0.2 尽量完成但不阻塞 release 的要求。
 - `F0.2-WONT-*`：0.2 明确不做的范围。
 
-## Draft Must-Have Requirements If Option A Is Confirmed
+## Draft Must-Have Requirements For Confirmed Option A
 
 ### F0.2-REQ-1 Runtime Result Record Concept
 
@@ -89,9 +89,9 @@ Runtime result 只能提出长期资产演进 proposal；不能无审批固化 M
 - 不实现 OpenClaw Adapter prototype。
 - 不实现完整 `forge design` 交互 UI。
 
-## Confirmation Questions
+## Baseline Resolution Needed Next
 
-1. 是否确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice？
-2. 如果确认，`RunRecord` 与 `CaseRecord` 是否都进入 0.2，还是只做 `RunRecord`？
-3. 0.2 是否需要新增 CLI 命令，例如 `forge ingest-result <path>`，还是先只做 validator/library entry？
-4. Runtime result 样例优先使用 Hermes projection 的模拟输出，还是基于真实 Hermes run artifact？
+1. Record depth：建议 0.2 Must Have 只做 `RunRecord`；`CaseRecord` 在 concept 中解释为 service workflow / standby lifeform 的后续方向。
+2. CLI entry：建议使用 deterministic local entry `python3 -m forge validate-result <path>`；若采用 `ingest-result --dry-run`，必须明确不会写入 canonical assets。
+3. Runtime result example：建议使用模拟 Hermes run output，明确 sample artifact 不代表真实 Runtime integration。
+4. Governance bridge：建议复用 0.1 approval / disposition 语义，并增加 runtime result provenance refs。

@@ -1,13 +1,16 @@
 # Forge 0.2 Draft Open Questions
 
-## Scope Confirmation Questions
+## Resolved Scope Confirmation Questions
 
-1. 0.2 primary slice 是否选择 Runtime Result Ingestion Sample？
-2. 如果不选择，优先选择 OpenClaw Adapter prototype、`forge design <lifeform>` minimal CLI，还是 Hermes runtime execution bridge？
-3. 如果选择 Runtime Result Ingestion，0.2 最小 record 是只做 `RunRecord`，还是同时定义 `CaseRecord`？
-4. 是否新增 CLI 命令 `forge ingest-result <path>`，还是先以 library + validation command 证明？
-5. Runtime result 样例是否使用模拟 Hermes run output，还是必须来自真实 Hermes execution？
-6. Runtime result 到 Memory / Skill / ContextPack proposal 的最小 disposition 字段是否复用 0.1 approval disposition，还是新增 record-specific disposition？
+1. 0.2 primary slice 已选择 Runtime Result Ingestion Sample。
+2. OpenClaw Adapter prototype、`forge design <lifeform>` minimal CLI 和 Hermes runtime execution bridge 均进入 carryover，不作为 0.2 release gate。
+
+## Remaining Baseline Questions
+
+1. Runtime Result Ingestion 的 0.2 最小 record 是只做 `RunRecord`，还是同时定义 `CaseRecord`？
+2. 是否新增 CLI 命令 `forge ingest-result <path>`，还是先以 library + validation command 证明？
+3. Runtime result 样例是否使用模拟 Hermes run output，还是必须来自真实 Hermes execution？
+4. Runtime result 到 Memory / Skill / ContextPack proposal 的最小 disposition 字段是否复用 0.1 approval disposition，还是新增 record-specific disposition？
 
 ## Current Minimum Answers Proposed By Codex
 

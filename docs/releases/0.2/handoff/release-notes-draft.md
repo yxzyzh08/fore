@@ -2,9 +2,9 @@
 
 ## Status
 
-Awaiting human scope confirmation.
+Human scope confirmed: Option A `Runtime Result Ingestion Sample`. Requirements baseline is still pending review / disposition.
 
-## Draft Highlights If Runtime Result Ingestion Is Selected
+## Draft Highlights For Confirmed Runtime Result Ingestion Scope
 
 - Define Runtime Result Ingestion concept and governed record boundary.
 - Add minimal runtime result schema and `research-dev` example.

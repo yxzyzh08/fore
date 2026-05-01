@@ -1,8 +1,8 @@
 # Forge 0.2 Scope Options
 
-## Decision Needed
+## Decision
 
-请选择 0.2 的 primary slice。0.2 应只选择一个主线作为 release gate，其他候选进入 carryover，避免一次扩太大。
+Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。0.2 只选择一个主线作为 release gate，其他候选进入 carryover，避免一次扩太大。
 
 ## Option A: Runtime Result Ingestion Sample
 
@@ -99,6 +99,6 @@
 
 推荐：第四，除非当前目标是立刻 dogfood Hermes runtime。
 
-## Proposed Decision
+## Confirmed Decision
 
-默认建议：选择 Option A `Runtime Result Ingestion Sample` 作为 0.2 primary slice。
+已确认：选择 Option A `Runtime Result Ingestion Sample` 作为 0.2 primary slice。下一阶段先完成 stable requirements baseline 和 requirements review / disposition，再进入 implementation。

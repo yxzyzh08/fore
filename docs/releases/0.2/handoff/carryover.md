@@ -1,6 +1,6 @@
 # Forge 0.2 Draft Carryover
 
-## Carryover If Runtime Result Ingestion Is Selected
+## Carryover Outside Confirmed Runtime Result Ingestion Scope
 
 - OpenClaw Adapter prototype。
 - `forge design <lifeform>` minimal CLI。

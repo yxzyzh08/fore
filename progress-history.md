@@ -2,6 +2,9 @@
 
 ## 2026-05-01
 
+- 13:37 codex: Human 确认 0.2 primary slice 采用 Option A `Runtime Result Ingestion Sample`；新增 `docs/releases/0.2/handoff/new-session-execution.md` 作为新 session 执行交接，明确先完成 stable requirements baseline 和 requirements review / disposition，再进入 Runtime Result Ingestion implementation。
+- 13:37 claude-reviewer: 完成 0.2 handoff read-only review，报告 `docs/reviews/release/0.2-handoff/2026-05-01-claude-opus-4.7-review.md`，初始结论 `BLOCKED`；blocking findings 为 progress/dashboard 未同步、history 缺条目、acceptance/evidence 仍写等待 human confirmation。
+- 13:37 codex: 处理 0.2 handoff review disposition，新增 `docs/reviews/release/0.2-handoff/2026-05-01-disposition.md`；更新 0.2 README、brief、scope/options、requirements、open questions、PRD delta、non-goals、acceptance/evidence、Track 00/01 notes、release notes draft、progress 和 scaffold validator，使当前状态统一为 `human-scope-confirmed-pending-requirements-baseline`。
 - 13:18 claude-reviewer: 完成 0.1 自举操作手册与 0.2 scope draft read-only review，报告 `docs/reviews/release/0.2-scope-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；无 blocking finding，I1/I2/I3/m1/m3/m4/m5 已采纳处理，m2 延后到 human 确认 0.2 primary slice 后处理。
 - 13:18 codex: 新增 `docs/runbooks/forge-0.1-self-bootstrap.md` 和 `docs/releases/0.2/` scope confirmation 草案，推荐 Option A Runtime Result Ingestion Sample 作为 0.2 primary slice；新增 `docs/reviews/release/0.2-scope-draft/` review artifacts 和 disposition，更新 scaffold validator、README、docs index、runbooks index 和 progress；最终验证 `python3 scripts/validate_scaffold.py` 通过（128 expected files），`python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection -v` 34 tests OK，canonical validation 与 Hermes projection validation 均通过。
 - 12:29 claude-reviewer: 完成 0.1 release gate sweep read-only review，报告 `docs/reviews/release/0.1-release-gate/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；无 blocking finding，I1/I2/m1/m4 为 review close-out / stale count，m2/m3 为非阻塞 cosmetic / informational。

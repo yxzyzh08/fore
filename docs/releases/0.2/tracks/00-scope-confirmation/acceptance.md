@@ -1,6 +1,7 @@
 # Track 00 Acceptance
 
-- [ ] Human 已明确选择 0.2 primary slice。
+- [x] Human 已明确选择 0.2 primary slice：Option A `Runtime Result Ingestion Sample`。
+- [x] 新 session 执行交接文档已记录 confirmed scope、下一阶段目标、验证链和禁止事项。
 - [ ] `scope/requirements.md` 不再标记为 draft。
 - [ ] `scope/open-questions.md` 不含阻塞 implementation 的问题。
 - [ ] Requirements review report 和 disposition 存在于 `docs/reviews/`。

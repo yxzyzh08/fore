@@ -1,6 +1,6 @@
 # Forge 0.2 Release Package
 
-Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录是 scope confirmation 草案；在 human 确认主线前，不把任何候选能力视为 committed release gate。
+Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完成 human scope confirmation：0.2 primary slice 固定为 Option A `Runtime Result Ingestion Sample`。在 requirements review / disposition 完成前，0.2 仍处于 requirements baseline 收敛阶段。
 
 ## Draft Release Intent
 
@@ -8,28 +8,29 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录是 sc
 
 ## Scope Confirmation Status
 
-- Status：`awaiting-human-scope-confirmation`
-- Current recommendation：优先选择 `Runtime Result Ingestion sample`，因为它直接补上 Forge 生命周期中“运行结果如何回到治理层”的闭环。
-- Human decision needed：在 `scope/options.md` 的候选主线中选择一个 primary slice，或给出新的 0.2 主线。
+- Status：`human-scope-confirmed-pending-requirements-baseline`
+- Human decision：已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。
+- Current next gate：将 `scope/requirements.md` 从 draft 收敛为 stable `F0.2-*` baseline，并完成 requirements review / disposition。
 
 ## Navigation
 
 - `brief.md`：0.2 draft 目标、候选主线和 milestone 方向。
-- `scope/options.md`：待确认 scope 选项、取舍、推荐顺序。
-- `scope/requirements.md`：确认前的 draft requirement baseline，使用 `F0.2-*` 临时 ID。
-- `scope/prd-delta.md`：相对长期 PRD 和 0.1 的变化草案。
-- `scope/non-goals.md`：0.2 草案明确不做的事项。
-- `scope/open-questions.md`：human scope confirmation 前必须回答的问题。
+- `scope/options.md`：已确认 Option A 的 scope options、取舍和 carryover 说明。
+- `scope/requirements.md`：当前仍是 draft requirement baseline；下一阶段收敛为 stable `F0.2-*` IDs。
+- `scope/prd-delta.md`：相对长期 PRD 和 0.1 的变化草案，已记录 Option A 决策。
+- `scope/non-goals.md`：0.2 明确不做的事项。
+- `scope/open-questions.md`：已记录 scope confirmation 的 resolved answers，剩余问题由 requirements baseline 阶段处理。
 - `tracks/00-scope-confirmation/`：scope 确认与 release planning。
-- `tracks/01-runtime-result-ingestion/`：候选 primary slice：Runtime Result Ingestion sample。
-- `tracks/02-openclaw-adapter-prototype/`：候选 alternative：OpenClaw Adapter prototype。
-- `tracks/03-forge-design-cli/`：候选 alternative：`forge design <lifeform>` minimal CLI。
-- `acceptance/checklist.md`：确认前的 draft acceptance model。
-- `acceptance/evidence-index.md`：确认前的 evidence placeholders。
+- `tracks/01-runtime-result-ingestion/`：confirmed primary slice：Runtime Result Ingestion Sample；当前仍是 implementation draft。
+- `tracks/02-openclaw-adapter-prototype/`：carryover alternative：OpenClaw Adapter prototype。
+- `tracks/03-forge-design-cli/`：carryover alternative：`forge design <lifeform>` minimal CLI。
+- `acceptance/checklist.md`：scope confirmed 后的 draft acceptance model；下一阶段按 stable `F0.2-*` IDs 收敛。
+- `acceptance/evidence-index.md`：scope confirmed 后的 evidence placeholders；下一阶段按 stable `F0.2-*` IDs 收敛。
 - `handoff/canonical-doc-updates.md`：如 scope 确认后需回写长期文档，在这里追踪。
 - `handoff/carryover.md`：未选入 0.2 的候选事项。
+- `handoff/new-session-execution.md`：新会话执行交接，记录 human scope decision、下一阶段目标、验证链和禁止事项。
 - `handoff/release-notes-draft.md`：发布说明草稿。
 
 ## Rule
 
-0.2 release package 在 human 确认 scope 前只承担规划和对齐功能。确认后，`scope/requirements.md` 才成为 0.2 版本需求基线。
+0.2 release package 已完成 human scope confirmation，但在 requirements review / disposition 完成前，`scope/requirements.md` 仍不是最终 implementation baseline。下一步先完成 stable requirements baseline，再进入 Runtime Result Ingestion implementation。

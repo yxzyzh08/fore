@@ -2,7 +2,7 @@
 
 ## Status
 
-本清单等待 human scope confirmation。确认 primary slice 后，应按稳定 `F0.2-*` requirement ID 重写或收敛。
+Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。本清单仍是 draft；下一阶段应按 stable `F0.2-*` requirement ID 重写或收敛。
 
 ## Draft Acceptance Model
 
@@ -16,6 +16,6 @@
 
 ## Gate Rule
 
-- Human 确认 scope 前，以上条目都是 draft。
-- 0.2 release gate 只允许一个 primary slice 作为 must-have 主线。
+- Human 已确认 scope；以上条目在 requirements baseline review / disposition 完成前仍是 draft。
+- 0.2 release gate 只允许 Option A `Runtime Result Ingestion Sample` 作为 must-have 主线。
 - 未选入 primary slice 的候选能力必须进入 `handoff/carryover.md`。
