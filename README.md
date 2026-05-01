@@ -14,6 +14,7 @@ Forge 是 AI 生命体工厂和控制平面，用于定义、生成、治理、�
 - `docs/runbooks/forge-0.1-self-bootstrap.md`：使用 0.1 继续自举开发 Forge 的操作手册。
 - `docs/runbooks/forge-0.2-release.md`：0.2 Runtime Result Ingestion Sample 的验证、发布和维护操作手册。
 - `docs/releases/0.2/`：0.2 release package；Runtime Result Ingestion Sample 已发布。
+- `docs/releases/0.3/`：0.3 scope draft 已 review；方向是 Hermes-backed conversational Lifeform creation，通过持续人机沟通创建生命体，不做一键生成。
 - `docs/release-notes/0.2.md`：0.2 release notes。
 
 ## Bootstrap Validation

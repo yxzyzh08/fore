@@ -27,6 +27,7 @@
 - `docs/releases/`：每个产品版本的发布文档包，记录版本目标、requirements、PRD delta、工作切片、验收证据和 handoff；review artifacts 统一保存在 `docs/reviews/`。
 - `docs/releases/0.1/`：Forge 0.1 的当前发布文档包。
 - `docs/releases/0.2/`：Forge 0.2 的 release package；Runtime Result Ingestion Sample 已发布。
+- `docs/releases/0.3/`：Forge 0.3 的 scope draft；方向是 Hermes-backed conversational Lifeform creation，通过持续人机沟通创建生命体，不做一键生成。
 - `docs/release-notes/0.2.md`：Forge 0.2 release notes。
 
 ## Working Areas

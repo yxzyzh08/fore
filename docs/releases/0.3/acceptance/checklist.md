@@ -1,0 +1,36 @@
+# Forge 0.3 Acceptance Checklist
+
+本清单按 draft `docs/releases/0.3/scope/requirements.md` 中的 `F0.3-*` requirement ID 追踪 0.3 release gate。当前状态是 scope draft，implementation 尚未开始。
+
+## Must-Have Requirements
+
+- [ ] `F0.3-REQ-1` Conversational Design Session Model。
+  - Evidence target：concept/schema updates、sample design session、validation tests。
+- [ ] `F0.3-REQ-2` Conversational Factory Architect Protocol。
+  - Evidence target：question set、conversation state examples、resume prompt / protocol docs。
+- [ ] `F0.3-REQ-3` Draft Asset And Approval Flow For A New Lifeform。
+  - Evidence target：human-confirmed sample Lifeform, approval/disposition, canonical asset diff。
+- [ ] `F0.3-REQ-4` Hermes Runtime Instance Handoff。
+  - Evidence target：Hermes projection, instance handoff, validation evidence。
+- [ ] `F0.3-REQ-5` Validation, Evidence And Review Lifecycle。
+  - Evidence target：captured validation run、review report、disposition、progress updates。
+
+## Cross-Cutting Requirements
+
+- [ ] `F0.3-XREQ-1` Conversation-first, not one-shot generation。
+- [ ] `F0.3-XREQ-2` Human approval gate。
+- [ ] `F0.3-XREQ-3` Hermes-only Runtime Instance for 0.3。
+- [ ] `F0.3-XREQ-4` Deterministic local validation。
+
+## Should-Have Requirements
+
+- [ ] `F0.3-SHOULD-1` Hermes Session Export Notes（optional, not release-blocking）。
+- [ ] `F0.3-SHOULD-2` Design Session Resume Prompt（optional, not release-blocking）。
+- [ ] `F0.3-SHOULD-3` Runtime Result Loop For Design Session（optional, not release-blocking）。
+
+## Scope Draft Gate
+
+- [x] 0.3 release package scaffold exists。
+- [x] Draft requirements, non-goals, open questions and tracks exist。
+- [x] Human correction is captured：0.3 should support sustained human dialogue, not one-command generation。
+- [x] Requirements baseline review / disposition completed。

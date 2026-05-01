@@ -1,9 +1,9 @@
 ---
 title: Forge 项目进度
-current_stage: "0.2-released"
-current_release: 0.2
+current_stage: "0.3-scope-draft"
+current_release: 0.3
 status: active
-last_updated: "2026-05-01T14:45"
+last_updated: "2026-05-01T15:07"
 ---
 
 ## 0.1 当前状态
@@ -45,15 +45,36 @@ last_updated: "2026-05-01T14:45"
 ## 0.2 下一步
 
 1. 如需远端发布，执行 `git push origin main` 和 `git push origin 0.2`。
-2. 选择 0.3 / 下一开发 slice：portable workspace root token、OpenClaw Adapter prototype、`forge design <lifeform>` CLI、真实 Hermes Runtime bridge 或 `CaseRecord` direction。
+2. 0.2 已被 0.3 scope draft 继承；0.3 不再选择 `forge design` 一键生成方向，而是选择持续人机沟通创建 Lifeform。
+
+## 0.3 当前状态
+
+| 阶段 | 状态 | 关键产物 |
+|------|------|----------|
+| Scope direction | draft | Human 已纠正方向：0.3 应支持通过持续人机沟通创建 AI Lifeform，不做一键生成；暂时只考虑 Hermes Runtime Instance |
+| Release package | draft | `docs/releases/0.3/` 已创建，包含 requirements、tracks、acceptance、handoff 和 release notes draft |
+| Primary slice | proposed | 推荐 `Hermes-backed Conversational Lifeform Design`：`LifeformDesignSession` 升级 + draft asset approval + Hermes Runtime Instance handoff |
+| Requirements baseline | scope-draft-reviewed | `docs/releases/0.3/scope/requirements.md` 为 draft `F0.3-*` baseline；read-only review `READY_WITH_CHANGES`，disposition 已处理 boundary / validation / compatibility clarifications |
+
+## 0.3 阻塞 / 待决
+
+- 需要 human 在 implementation 前确认第一个 0.3 sample Lifeform：`lifeform_id`、目标用户、workspace、Hermes runtime surface 和边界。
+- 0.3 scope draft review / disposition 已完成；implementation 前仍需要 human 选择 sample Lifeform。
+
+## 0.3 下一步
+
+1. Human 确认第一个 0.3 sample Lifeform。
+2. 实现 conversational design-session validation、Hermes Runtime Instance handoff 和 sample canonical assets。
+3. 对 0.3 implementation 运行 read-only review / disposition。
 
 ## 最新验证 / 评审
 
+- 0.3 scope draft review：`docs/reviews/release/0.3-scope-draft/2026-05-01-claude-opus-4.7-review.md`，结论 `READY_WITH_CHANGES`；`2026-05-01-disposition.md` 已采纳并处理 blocking boundary ambiguity、schema compatibility、validation owner 和 evidence tracking。
 - 0.2 release notes / runbook：`docs/release-notes/0.2.md`、`docs/runbooks/forge-0.2-release.md` 已新增。
 - 0.2 requirements baseline review：`docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`，结论 `Ready with changes`；`2026-05-01-disposition.md` 已采纳并应用 NB-1 到 NB-10。
 - Runtime Result Ingestion implementation review：`docs/reviews/release/0.2-runtime-result-ingestion/2026-05-01-claude-opus-4.7-review.md`，结论 `PASS_WITH_MINOR`；`2026-05-01-disposition.md` 已采纳并应用 I1/I2、m2-m7。
 - Runtime Result Ingestion validation：`python3 -m unittest tests.test_runtime_result_ingestion -v` 通过，11 个 tests OK；`python3 -m forge validate-result examples/runtime-results/hermes/research-dev/run-record.json` 通过，输出已捕获到 `examples/validation-runs/2026-05-01-runtime-result-ingestion.txt`。
-- `python3 scripts/validate_scaffold.py` 通过于 2026-05-01T14:40 复跑，检查 152 个 expected files 和 JSON schema syntax。
+- `python3 scripts/validate_scaffold.py` 通过于 2026-05-01T15:07 复跑，检查 185 个 expected files 和 JSON schema syntax。
 - `python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection tests.test_runtime_result_ingestion -v` 通过，45 个 tests OK。
 - `python3 -m forge validate research-dev --workspace forge` 通过，输出 `Canonical asset validation passed.`
 - `python3 -m forge validate-projection hermes examples/projections/hermes/research-dev` 通过，输出 `Hermes projection validation passed.`
