@@ -2,7 +2,7 @@
 
 ## Status
 
-Release status：implementation-validated。
+Release status：released。
 
 ## Draft Highlights
 
@@ -13,8 +13,13 @@ Release status：implementation-validated。
 - Draft assets 已通过 human approval evidence 进入 0.3 sample canonical path，并保留 review/disposition。
 - 0.2 `RunRecord` 继续作为运行反馈进入 governance 的路径；0.3 新增 `Learning Memory Gate`，明确 memory promotion 需要 `proposal_disposition`。
 
-## Pending Before Release
+## Release Artifacts
 
-- Final release notes / changelog commit。
+- Final release notes：`docs/release-notes/0.3.md`。
+- Release runbook：`docs/runbooks/forge-0.3-release.md`。
+- Changelog：`CHANGELOG.md`。
+
+## Deferred / Carryover
+
 - Optional Hermes session export notes remain non-blocking。
 - `validate-design-session` formal CLI remains future hardening; 0.3 uses captured schema validation evidence.

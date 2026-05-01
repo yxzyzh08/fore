@@ -19,11 +19,11 @@ Human intent
 
 ## Scope Status
 
-- Status：`implementation-validated`
+- Status：`released`
 - Human direction：0.3 应覆盖持续人机沟通创建 Lifeform；不要把它设计成一键生成生命体。
 - Runtime decision for 0.3：Hermes-only Runtime Instance；OpenClaw 保持兼容方向但不进入 0.3 release gate。
 - Review status：0.3 scope draft read-only review `READY_WITH_CHANGES`，disposition 已处理 blocking boundary ambiguity。
-- Current next gate：`software-rd` sample 已完成 implementation validation；id、Forge workspace、owned-project authority、mandatory requirements-confirmation gate、Hermes per-project session 和 learning/memory gate 均已确认；draft canonical assets、approval record、Hermes projection、Runtime Instance handoff、review/disposition 和 captured validation 已生成。
+- Current gate：0.3 released；`software-rd` sample 已完成 design session、canonical assets、approval record、Hermes projection、Runtime Instance handoff、learning/memory gate、review/disposition、release notes、runbook 和 captured validation。
 
 ## Navigation
 

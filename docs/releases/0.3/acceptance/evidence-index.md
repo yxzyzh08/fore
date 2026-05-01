@@ -14,7 +14,7 @@
 | `F0.3-XREQ-1` | Human correction captured in 0.3 README / requirements / non-goals；scope review / disposition verified one-command generation is explicitly out of scope | `docs/releases/0.3/README.md` Rule 段落、`docs/releases/0.3/handoff/release-notes-draft.md` conversation-first 文案、`examples/design-sessions/software-rd-bootstrap/session.yaml` 记录多轮 human decisions；assets 由 approval evidence 连接，不是命令生成替代沟通 | Implemented and reviewed | 2026-05-01 |
 | `F0.3-XREQ-2` | Approval gate docs from 0.1 / 0.2 and 0.3 requirements | `examples/design-sessions/software-rd-bootstrap/approvals/approve-software-rd-draft.yaml`、`examples/design-sessions/software-rd-bootstrap/session.yaml` approval_state、`lifeforms/software-rd/lifeform.yaml` evolution_policy | Implemented and reviewed | 2026-05-01 |
 | `F0.3-XREQ-3` | 0.3 runtime decision：Hermes-only | `lifeforms/software-rd/lifeform.yaml` runtime_targets、`examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、`tests/test_runtime_instance_handoff.py` | Implemented and reviewed | 2026-05-01 |
-| `F0.3-XREQ-4` | 0.2 deterministic validation chain and 0.3 requirements | `python3 -m forge validate-runtime-instance hermes examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、52-test suite、211-file scaffold validation captured in `examples/validation-runs/2026-05-01-software-rd-assets-runtime-handoff.txt` | Implemented and captured reviewed | 2026-05-01 |
+| `F0.3-XREQ-4` | 0.2 deterministic validation chain and 0.3 requirements | `python3 -m forge validate-runtime-instance hermes examples/runtime-instances/hermes/software-rd/instance-handoff.yaml`、52-test suite、213-file scaffold validation captured in `examples/validation-runs/2026-05-01-software-rd-assets-runtime-handoff.txt` | Implemented and captured reviewed | 2026-05-01 |
 | `F0.3-SHOULD-1` | `scope/requirements.md` optional Hermes Session Export Notes | Optional | Draft | 2026-05-01 |
 | `F0.3-SHOULD-2` | `scope/requirements.md` optional Design Session Resume Prompt | Optional | Draft | 2026-05-01 |
 | `F0.3-SHOULD-3` | `scope/requirements.md` optional Runtime Result Loop | Optional | Draft | 2026-05-01 |
@@ -40,7 +40,7 @@
 
 - Optional `validate-design-session` CLI remains future hardening; 0.3 release uses schema validation script as captured deterministic evidence.
 - Optional Hermes session export / smoke check remains non-blocking.
-- Final 0.3 release notes / changelog / tag are pending finalization.
+- Final release notes and runbook are available at `docs/release-notes/0.3.md` and `docs/runbooks/forge-0.3-release.md`; tag evidence is recorded in progress after release sign-off.
 
 ## Evidence Change Log
 
@@ -55,3 +55,4 @@
 | 2026-05-01 | Software-rd assets review | Claude Code read-only review returned `PASS_WITH_MINOR`; disposition accepted I1/I2/M1-M4, documented M5/M6/M7, and final validation captured 209 expected files / 50 tests OK. |
 
 | 2026-05-01 | Learning memory gate | Added `docs/concepts/learning-memory-gate.md`; updated `software-rd.learning_policy`; added validator coverage requiring `MemoryEvolutionProposal.memory_scope` and `promotion_gate: proposal_disposition`. |
+| 2026-05-01 | Release finalization | Added `docs/release-notes/0.3.md`, `docs/runbooks/forge-0.3-release.md`, changelog entry, final progress update and release tag procedure. |

@@ -2,6 +2,8 @@
 
 ## 2026-05-01
 
+- 17:58 codex: 0.3 release finalization：新增 `docs/release-notes/0.3.md` 与 `docs/runbooks/forge-0.3-release.md`，将 `CHANGELOG.md` 移动到 `0.3 - 2026-05-01`，更新 0.3 release package / evidence / progress；下一步复跑完整验证并创建 annotated tag `0.3`。
+
 - 17:48 codex: 提交 `4370e91 feat: add software-rd Hermes runtime handoff`；随后按 human 同意继续执行，新增 `Learning Memory Gate` concept，更新 `software-rd.learning_policy` 为 `proposal_disposition` gate，并新增 `MemoryEvolutionProposal` validator / tests；下一步收敛 0.3 release notes、changelog 和 tag。
 
 
