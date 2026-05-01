@@ -12,7 +12,7 @@ Forge 是 AI 生命体工厂和控制平面，用于定义、生成、治理、�
 - `docs/architecture/`：Runtime Adapter、repo layout 和工程边界。
 - `docs/decisions/`：阶段性产品和架构决策。
 - `docs/runbooks/forge-0.1-self-bootstrap.md`：使用 0.1 继续自举开发 Forge 的操作手册。
-- `docs/releases/0.2/`：0.2 release package 草案，等待 human 确认 scope。
+- `docs/releases/0.2/`：0.2 release package；Human 已确认 Runtime Result Ingestion Sample，requirements baseline 已收敛为 stable `F0.2-*`。
 
 ## Bootstrap Validation
 

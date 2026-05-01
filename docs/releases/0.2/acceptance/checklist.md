@@ -1,21 +1,46 @@
-# Forge 0.2 Draft Acceptance Checklist
+# Forge 0.2 Acceptance Checklist
 
-## Status
+## Acceptance Model
 
-Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。本清单仍是 draft；下一阶段应按 stable `F0.2-*` requirement ID 重写或收敛。
+本清单按 `docs/releases/0.2/scope/requirements.md` 中的 stable `F0.2-*` requirement ID 追踪 0.2 release gate。当前阶段已经完成 human scope confirmation，并进入 stable requirements baseline；Runtime Result Ingestion implementation evidence 仍为 pending。
 
-## Draft Acceptance Model
+状态约定：
+
+- `[ ]`：未完成或 implementation evidence 不足。
+- `[x]`：已完成且 evidence index 有可追踪证据。
+- `[~]`：baseline 已定义或部分证据存在，但 release gate implementation evidence 尚未完成。
+
+## Baseline Gate
+
+| Status | Gate | Acceptance condition | Verification method | Evidence |
+| --- | --- | --- | --- | --- |
+| [x] | Human scope confirmation | Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。 | release docs review | `docs/releases/0.2/handoff/new-session-execution.md` |
+| [x] | Stable requirements baseline | `scope/requirements.md` 不再是 draft，`F0.2-*` IDs 稳定且可追踪。 | file review | `docs/releases/0.2/scope/requirements.md` |
+| [x] | Requirements review / disposition | Claude Code read-only requirements review report 和 disposition 已保存，并处理 accepted findings。 | review artifact + disposition | `docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-requirements/2026-05-01-disposition.md` |
+
+## Requirement-Traceable Acceptance
 
 | Status | Requirement | Acceptance condition | Verification method | Evidence |
 | --- | --- | --- | --- | --- |
-| [ ] | `F0.2-REQ-1` | Runtime Result Record concept 已定义，边界清楚。 | 文件审阅 + review disposition | Pending |
-| [ ] | `F0.2-REQ-2` | Runtime result schema 和 `research-dev` example 存在且可解析。 | Schema parse + example validation | Pending |
-| [ ] | `F0.2-REQ-3` | 本地 ingestion validation entry 可运行且失败信息可审阅。 | CLI/test output | Pending |
-| [ ] | `F0.2-REQ-4` | Runtime result 到 evolution proposal 的 approval gate 有示例。 | 文件审阅 + disposition example | Pending |
-| [ ] | `F0.2-REQ-5` | 0.2 review / evidence / progress loop 完整。 | Scaffold validation + review artifacts | Pending |
+| [ ] | `F0.2-REQ-1` | Runtime Result Ingestion concept 已定义；`RunRecord` 是 0.2 Must Have，`CaseRecord` 仅为 future direction；record 不被误认为 canonical source。 | 文件审阅 + requirements / implementation review disposition | Pending: `docs/concepts/runtime-result-ingestion.md` |
+| [ ] | `F0.2-REQ-2` | `RunRecord` schema 和 `research-dev` sample runtime result 存在、可解析，并包含 required provenance / output / proposal fields。 | JSON Schema parse + example validation | Pending: `schemas/run-record.schema.json`、`examples/runtime-results/hermes/research-dev/run-record.json` |
+| [ ] | `F0.2-REQ-3` | `python3 -m forge validate-result <path>` 本地可运行，校验 schema、lifeform/workspace/projection refs 和 provenance mismatch，并提供可复查 failure output。 | CLI output + unit tests | Pending: `forge/result_ingestion.py`、`tests/test_runtime_result_ingestion.py`、captured validation run |
+| [ ] | `F0.2-REQ-4` | Runtime result 到 evolution proposal 的 proposal / disposition 示例存在，且不会自动固化长期资产。 | 文件审阅 + validation negative tests | Pending: proposal / disposition examples under `examples/runtime-results/hermes/research-dev/` |
+| [~] | `F0.2-REQ-5` | 0.2 acceptance、evidence、review、disposition、progress 和 scaffold validator 形成可复查 release lifecycle。 | scaffold validation + review artifacts + progress files | Requirements baseline review complete; implementation evidence pending |
+| [~] | `F0.2-XREQ-1` | Forge / Runtime / Executor 边界在 requirements、acceptance、evidence 和 implementation docs 中一致。 | 文件审阅 + review disposition | Baseline defined in `scope/requirements.md`; implementation evidence pending |
+| [~] | `F0.2-XREQ-2` | Runtime result 只能提出 approval-gated proposal，不自动写入 Memory / Skill / ContextPack / template。 | 文件审阅 + proposal/disposition example + negative tests | Baseline defined in `scope/requirements.md`; examples/tests pending |
+| [ ] | `F0.2-XREQ-3` | 0.2 新增 runtime result validation gate 本地 deterministic 可运行。 | CLI output + tests + captured validation run | Pending: `python3 -m forge validate-result examples/runtime-results/hermes/research-dev/run-record.json` |
+| [~] | `F0.2-XREQ-4` | Requirements baseline 和 implementation 均有 review/disposition/progress/evidence 闭环。 | review artifacts + progress files + scaffold validation | Requirements review complete; implementation review pending |
 
-## Gate Rule
+## Release Gate
 
-- Human 已确认 scope；以上条目在 requirements baseline review / disposition 完成前仍是 draft。
-- 0.2 release gate 只允许 Option A `Runtime Result Ingestion Sample` 作为 must-have 主线。
-- 未选入 primary slice 的候选能力必须进入 `handoff/carryover.md`。
+0.2 release gate 需要满足：
+
+- 所有 `F0.2-REQ-*` must-have requirements 达到 `[x]`。
+- 所有 `F0.2-XREQ-*` cross-cutting requirements 达到 `[x]`。
+- `F0.2-SHOULD-*` 可以未完成，但必须在 `handoff/carryover.md` 或 release notes 中记录去向。
+- `F0.2-WONT-*` 不应被实现任务误纳入 0.2 release scope。
+
+## Supporting Evidence
+
+证据索引见 `docs/releases/0.2/acceptance/evidence-index.md`。当验收状态从 `[ ]` 或 `[~]` 改为 `[x]` 时，应同步更新 evidence index，并在 `Evidence Change Log` 追加状态变化原因。

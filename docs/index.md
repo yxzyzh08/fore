@@ -25,7 +25,7 @@
 - `docs/reviews/prd/forge-prd/`：Forge PRD 的评审生命周期记录。
 - `docs/releases/`：每个产品版本的发布文档包，记录版本目标、requirements、PRD delta、工作切片、验收证据和 handoff；review artifacts 统一保存在 `docs/reviews/`。
 - `docs/releases/0.1/`：Forge 0.1 的当前发布文档包。
-- `docs/releases/0.2/`：Forge 0.2 的 scope confirmation 草案，等待 human 选择 primary slice。
+- `docs/releases/0.2/`：Forge 0.2 的 release package；Human 已确认 Runtime Result Ingestion Sample，requirements baseline 已收敛为 stable `F0.2-*`。
 
 ## Working Areas
 

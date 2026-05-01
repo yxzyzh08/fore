@@ -2,6 +2,9 @@
 
 ## 2026-05-01
 
+
+- 14:01 claude-reviewer: 完成 0.2 requirements baseline read-only review，报告 `docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`，结论 `Ready with changes`；无 blocking findings，NB-1 到 NB-10 均为非阻塞同步 / 措辞 / evidence clarity。
+- 14:01 codex: 处理 0.2 requirements review disposition，新增 `docs/reviews/release/0.2-requirements/2026-05-01-disposition.md`；将 `docs/releases/0.2/scope/requirements.md` 稳定为 `F0.2-*` baseline，关闭 implementation blockers，更新 acceptance/evidence、Track 00/01/02/03、carryover、release notes、docs index、README 和 scaffold validator；最终验证 `python3 scripts/validate_scaffold.py` 通过（137 expected files），`python3 -m unittest tests.test_canonical_validation tests.test_hermes_projection -v` 34 tests OK，canonical validation 与 Hermes projection validation 均通过；下一步进入 Runtime Result Ingestion implementation。
 - 13:37 codex: Human 确认 0.2 primary slice 采用 Option A `Runtime Result Ingestion Sample`；新增 `docs/releases/0.2/handoff/new-session-execution.md` 作为新 session 执行交接，明确先完成 stable requirements baseline 和 requirements review / disposition，再进入 Runtime Result Ingestion implementation。
 - 13:37 claude-reviewer: 完成 0.2 handoff read-only review，报告 `docs/reviews/release/0.2-handoff/2026-05-01-claude-opus-4.7-review.md`，初始结论 `BLOCKED`；blocking findings 为 progress/dashboard 未同步、history 缺条目、acceptance/evidence 仍写等待 human confirmation。
 - 13:37 codex: 处理 0.2 handoff review disposition，新增 `docs/reviews/release/0.2-handoff/2026-05-01-disposition.md`；更新 0.2 README、brief、scope/options、requirements、open questions、PRD delta、non-goals、acceptance/evidence、Track 00/01 notes、release notes draft、progress 和 scaffold validator，使当前状态统一为 `human-scope-confirmed-pending-requirements-baseline`。
