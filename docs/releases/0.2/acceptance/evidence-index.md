@@ -39,10 +39,12 @@
 - CLI entry：`forge/__main__.py` exposes `validate-result`。
 - Tests：`tests/test_runtime_result_ingestion.py`。
 - Captured run：`examples/validation-runs/2026-05-01-runtime-result-ingestion.txt`。
+- Release notes：`docs/release-notes/0.2.md`、`docs/releases/0.2/handoff/release-notes-draft.md`。
+- Release runbook：`docs/runbooks/forge-0.2-release.md`。
 
 ## Pending Implementation Evidence
 
-- 无 pending implementation evidence；后续只保留 release sign-off / tag / release notes 发布流程。
+- 无 pending implementation evidence；0.2 release notes 和 release runbook 已发布。
 
 ## Evidence Change Log
 
@@ -54,3 +56,4 @@
 | 2026-05-01 | `F0.2-REQ-2` / `F0.2-REQ-3` / `F0.2-XREQ-3` | Added `RunRecord` schema, sample record, `validate-result` library/CLI, runtime result unit tests, and captured validation run. |
 | 2026-05-01 | `F0.2-REQ-4` / `F0.2-XREQ-2` | Added proposal / disposition examples and negative approval-gate validation coverage; canonical changes remain unapplied. |
 | 2026-05-01 | `F0.2-REQ-5` / `F0.2-XREQ-4` | Runtime Result Ingestion implementation review returned `PASS_WITH_MINOR`; disposition applied I1/I2 and m2-m7 hardening, closed review/progress/evidence/scaffold lifecycle. |
+| 2026-05-01 | Release | Added final 0.2 release notes, release runbook, changelog entry and release status updates. |

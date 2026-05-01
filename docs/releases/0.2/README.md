@@ -1,6 +1,6 @@
 # Forge 0.2 Release Package
 
-Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完成 human scope confirmation：0.2 primary slice 固定为 Option A `Runtime Result Ingestion Sample`。当前 requirements baseline 已收敛为 stable `F0.2-*` IDs，requirements review / disposition 与 Runtime Result Ingestion implementation review / disposition 均已完成。
+Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完成 human scope confirmation：0.2 primary slice 固定为 Option A `Runtime Result Ingestion Sample`。当前 requirements baseline 已收敛为 stable `F0.2-*` IDs，requirements review / disposition 与 Runtime Result Ingestion implementation review / disposition 均已完成。Release status：released。
 
 ## Release Intent
 
@@ -8,9 +8,9 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完
 
 ## Scope Confirmation Status
 
-- Status：`runtime-result-ingestion-review-complete`
+- Status：`released`
 - Human decision：已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。
-- Current next gate：人工 sign-off / tag / release notes 发布流程。
+- Current next gate：选择 0.3 / 下一 carryover slice。
 
 ## Navigation
 
@@ -29,8 +29,10 @@ Forge `0.2` 是 0.1 自举闭环之后的下一次产品纵切。本目录已完
 - `handoff/canonical-doc-updates.md`：Runtime Result Ingestion implementation 后需要回写的长期文档。
 - `handoff/carryover.md`：未选入 0.2 primary slice 的候选事项。
 - `handoff/new-session-execution.md`：上一新会话执行交接，记录 human scope decision、第一阶段目标、验证链和禁止事项。
-- `handoff/release-notes-draft.md`：发布说明草稿。
+- `handoff/release-notes-draft.md`：0.2 release notes 源稿。
+- `docs/release-notes/0.2.md`：面向版本发布的 release notes。
+- `docs/runbooks/forge-0.2-release.md`：0.2 验证、发布和维护操作手册。
 
 ## Rule
 
-0.2 release package 已完成 human scope confirmation、stable requirements baseline、requirements review / disposition、Runtime Result Ingestion implementation 和 implementation review / disposition。下一步只做 release sign-off / tag / release notes 发布；不要扩大到 OpenClaw Adapter、`forge design` CLI 或真实 Hermes Runtime bridge。
+0.2 release package 已完成 human scope confirmation、stable requirements baseline、requirements review / disposition、Runtime Result Ingestion implementation、implementation review / disposition、release notes 和 release runbook。下一步选择 0.3 或下一 carryover slice；不要把 0.2 release gate 继续扩大到 OpenClaw Adapter、`forge design` CLI 或真实 Hermes Runtime bridge。

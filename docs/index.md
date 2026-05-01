@@ -26,7 +26,8 @@
 - `docs/reviews/prd/forge-prd/`：Forge PRD 的评审生命周期记录。
 - `docs/releases/`：每个产品版本的发布文档包，记录版本目标、requirements、PRD delta、工作切片、验收证据和 handoff；review artifacts 统一保存在 `docs/reviews/`。
 - `docs/releases/0.1/`：Forge 0.1 的当前发布文档包。
-- `docs/releases/0.2/`：Forge 0.2 的 release package；Runtime Result Ingestion implementation 和 review / disposition 已完成。
+- `docs/releases/0.2/`：Forge 0.2 的 release package；Runtime Result Ingestion Sample 已发布。
+- `docs/release-notes/0.2.md`：Forge 0.2 release notes。
 
 ## Working Areas
 
@@ -36,3 +37,4 @@
 - `docs/testing/`：验证策略和测试记录。
 - `docs/runbooks/`：操作步骤和发布/维护手册。
 - `docs/runbooks/forge-0.1-self-bootstrap.md`：0.1 自举开发操作手册。
+- `docs/runbooks/forge-0.2-release.md`：0.2 Runtime Result Ingestion Sample 验证、发布和维护操作手册。

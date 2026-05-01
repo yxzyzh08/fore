@@ -2,7 +2,7 @@
 
 ## Acceptance Model
 
-本清单按 `docs/releases/0.2/scope/requirements.md` 中的 stable `F0.2-*` requirement ID 追踪 0.2 release gate。当前阶段已经完成 human scope confirmation，并进入 stable requirements baseline；Runtime Result Ingestion implementation evidence 仍为 pending。
+本清单按 `docs/releases/0.2/scope/requirements.md` 中的 stable `F0.2-*` requirement ID 追踪 0.2 release gate。当前阶段已完成 human scope confirmation、stable requirements baseline、Runtime Result Ingestion implementation、review / disposition、release notes 和 release runbook；0.2 release status 为 released。
 
 状态约定：
 
@@ -17,6 +17,7 @@
 | [x] | Human scope confirmation | Human 已确认 Option A `Runtime Result Ingestion Sample` 为 0.2 primary slice。 | release docs review | `docs/releases/0.2/handoff/new-session-execution.md` |
 | [x] | Stable requirements baseline | `scope/requirements.md` 不再是 draft，`F0.2-*` IDs 稳定且可追踪。 | file review | `docs/releases/0.2/scope/requirements.md` |
 | [x] | Requirements review / disposition | Claude Code read-only requirements review report 和 disposition 已保存，并处理 accepted findings。 | review artifact + disposition | `docs/reviews/release/0.2-requirements/2026-05-01-claude-opus-4.7-review.md`、`docs/reviews/release/0.2-requirements/2026-05-01-disposition.md` |
+| [x] | Release notes / runbook | 0.2 release notes 和 release runbook 已保存。 | file review | `docs/release-notes/0.2.md`、`docs/runbooks/forge-0.2-release.md` |
 
 ## Requirement-Traceable Acceptance
 
