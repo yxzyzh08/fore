@@ -1,0 +1,37 @@
+{
+  "manifest_version": 1,
+  "projection_id": "hermes-research-dev-0.1",
+  "runtime": {
+    "target": "hermes",
+    "adapter_version": "0.1.0"
+  },
+  "lifeform": {
+    "id": "research-dev",
+    "version": "0.1.0"
+  },
+  "workspace": {
+    "id": "forge"
+  },
+  "sources": [
+    {
+      "path": "lifeforms/research-dev/lifeform.yaml",
+      "checksum": "sha256:2abcebf8de056e549a626560b50d41f264752183fea2cb25b490511085773b26"
+    },
+    {
+      "path": "workspaces/software/forge/workspace.yaml",
+      "checksum": "sha256:fc5d7121fe12fd4536a8a869c78b2eb766094bdaed5a7fa91794cacdde44c54a"
+    },
+    {
+      "path": "workspaces/software/forge/context-pack.yaml",
+      "checksum": "sha256:ee13d8f295211309011cfd7080f2958b7a70c4cc7bfec6403a045fc61a52e37e"
+    }
+  ],
+  "generated_at": "2026-05-01T00:00:00Z",
+  "generator": {
+    "name": "forge",
+    "version": "0.1.0"
+  },
+  "drift": {
+    "baseline_hash": "sha256:d6309bf7a33650a9c57a82025d0564fe56cadd3971dd75bb8247163878a6bdcc"
+  }
+}

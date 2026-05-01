@@ -1,0 +1,23 @@
+id: forge-repo-context
+workspace_id: forge
+lifeform_id: research-dev
+version: 0.1.0
+workspace_type: software_repo
+source_paths:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - progress.md
+  - docs/
+generated_targets:
+  - AGENTS.md
+  - CLAUDE.md
+  - .agents/skills/
+  - .claude/skills/
+documentation_profile: software-project-default
+memory_scope: workspace
+drift_detection:
+  enabled: true
+  marker_strategy: source_ref_in_frontmatter_or_header
+notes:
+  - 当前 AGENTS.md 和 CLAUDE.md 是自举阶段手工创建的 projection，后续应由 ContextPack 编译生成或校验。

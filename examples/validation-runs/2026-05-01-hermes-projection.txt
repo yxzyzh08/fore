@@ -1,0 +1,28 @@
+$ python3 -m unittest tests.test_hermes_projection -v
+test_baseline_hash_ignores_manifest_baseline_field (tests.test_hermes_projection.HermesProjectionTests.test_baseline_hash_ignores_manifest_baseline_field) ... ok
+test_cli_compile_projection_writes_requested_output (tests.test_hermes_projection.HermesProjectionTests.test_cli_compile_projection_writes_requested_output) ... ok
+test_cli_validate_projection_rejects_missing_output (tests.test_hermes_projection.HermesProjectionTests.test_cli_validate_projection_rejects_missing_output) ... ok
+test_compile_force_allows_overwriting_drifted_projection (tests.test_hermes_projection.HermesProjectionTests.test_compile_force_allows_overwriting_drifted_projection) ... ok
+test_compile_rejects_overwriting_drifted_projection_without_force (tests.test_hermes_projection.HermesProjectionTests.test_compile_rejects_overwriting_drifted_projection_without_force) ... ok
+test_compile_returns_canonical_validation_failure (tests.test_hermes_projection.HermesProjectionTests.test_compile_returns_canonical_validation_failure) ... ok
+test_compile_writes_required_projection_files (tests.test_hermes_projection.HermesProjectionTests.test_compile_writes_required_projection_files) ... ok
+test_default_output_dir_points_to_build_tree (tests.test_hermes_projection.HermesProjectionTests.test_default_output_dir_points_to_build_tree) ... ok
+test_manifest_contains_required_runtime_and_source_metadata (tests.test_hermes_projection.HermesProjectionTests.test_manifest_contains_required_runtime_and_source_metadata) ... ok
+test_projection_validation_detects_missing_generated_marker (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_missing_generated_marker) ... ok
+test_projection_validation_detects_output_drift (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_output_drift) ... ok
+test_projection_validation_detects_source_checksum_drift (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_detects_source_checksum_drift) ... ok
+test_projection_validation_passes_for_fresh_compile (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_passes_for_fresh_compile) ... ok
+test_projection_validation_rejects_malformed_manifest_json (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_rejects_malformed_manifest_json) ... ok
+test_projection_validation_rejects_wrong_runtime_target (tests.test_hermes_projection.HermesProjectionTests.test_projection_validation_rejects_wrong_runtime_target) ... ok
+test_readable_projection_files_include_generated_marker (tests.test_hermes_projection.HermesProjectionTests.test_readable_projection_files_include_generated_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.344s
+
+OK
+
+$ python3 -m forge compile hermes research-dev --workspace forge --output examples/projections/hermes/research-dev --force
+Hermes projection compiled: /home/cgs/github_projects/forge/examples/projections/hermes/research-dev
+
+$ python3 -m forge validate-projection hermes examples/projections/hermes/research-dev
+Hermes projection validation passed.

@@ -1,0 +1,103 @@
+id: design-session-2026-04-30-research-dev-bootstrap
+lifeform_id: research-dev
+workspace_id: forge
+status: approved
+created_at: "2026-04-30T00:00:00Z"
+updated_at: "2026-04-30T00:00:00Z"
+authoring_context:
+  factory_architect_version: 0.1.0
+  source_release: docs/releases/0.1/
+  runtime_target: hermes
+intent:
+  summary: Define the research-dev Lifeform that can help maintain and evolve Forge itself.
+  raw_user_request: Create a research and development lifeform for Forge self-bootstrap.
+question_set:
+  - id: q1
+    topic: goal
+    question: What long-term result should this Lifeform optimize for?
+    answer: Keep Forge documentation, canonical assets, validation, adapters and progress records coherent while the project evolves.
+    resolved: true
+  - id: q2
+    topic: workspace
+    question: Which Workspace should this 0.1 session attach to?
+    answer: The Forge repository at /home/cgs/github_projects/forge, represented by workspace id forge and ContextPack forge-repo-context.
+    resolved: true
+  - id: q3
+    topic: workflow
+    question: What workflow depth is required for 0.1?
+    answer: The happy path intake -> contract -> execute -> review -> deliver -> reflect is enough for 0.1.
+    resolved: true
+  - id: q4
+    topic: governance
+    question: Which changes require human approval?
+    answer: Draft canonical assets, workspace projection overwrite, long-term memory, SkillSpec and template evolution all require approval or disposition.
+    resolved: true
+  - id: q5
+    topic: runtime
+    question: Which Runtime target proves the compile path?
+    answer: Hermes is the first target, while canonical specs remain OpenClaw-compatible.
+    resolved: true
+decisions:
+  - id: d1
+    summary: Factory Architect is a Forge bootstrap module in 0.1, not a Runtime.
+    rationale: Forge owns canonical assets; Hermes and OpenClaw run projections.
+    evidence_refs:
+      - docs/releases/0.1/scope/requirements.md
+      - docs/releases/0.1/tracks/00-factory-architect-bootstrap/brief.md
+  - id: d2
+    summary: LifeformDesignSession uses YAML-first directory records.
+    rationale: A small YAML record is diffable, recoverable and easy to validate before a UI exists.
+    evidence_refs:
+      - docs/concepts/lifeform-design-session.md
+  - id: d3
+    summary: research-dev 0.1 workflow uses the software happy path.
+    rationale: Full research loops and service workflows can be added after the core design/validate/compile loop works.
+    evidence_refs:
+      - lifeforms/research-dev/lifeform.yaml
+open_questions: []
+draft_assets:
+  - id: draft-lifeform-research-dev
+    asset_type: LifeformSpec
+    path: lifeforms/research-dev/lifeform.yaml
+    status: approved
+    source_decisions:
+      - d1
+      - d3
+  - id: draft-workspace-forge
+    asset_type: WorkspaceAttachment
+    path: workspaces/software/forge/workspace.yaml
+    status: approved
+    source_decisions:
+      - d2
+  - id: draft-context-pack-forge
+    asset_type: ContextPack
+    path: workspaces/software/forge/context-pack.yaml
+    status: approved
+    source_decisions:
+      - d2
+approval_state:
+  required: true
+  status: approved
+  approval_refs:
+    - examples/design-sessions/research-dev-bootstrap/approvals/approve-research-dev-draft.yaml
+evidence_refs:
+  - docs/releases/0.1/scope/requirements.md
+  - docs/releases/0.1/design-contract.md
+  - docs/concepts/lifeform-design-session.md
+  - docs/reviews/release/0.1-requirements/2026-04-30-disposition.md
+status_history:
+  - at: "2026-04-30T00:00:00Z"
+    actor: factory_architect
+    from: null
+    to: draft
+    reason: Created initial research-dev bootstrap design session.
+  - at: "2026-04-30T00:00:00Z"
+    actor: factory_architect
+    from: draft
+    to: awaiting_approval
+    reason: Draft canonical assets and governance decisions were ready for human disposition.
+  - at: "2026-04-30T00:00:00Z"
+    actor: human
+    from: awaiting_approval
+    to: approved
+    reason: Approved the initial research-dev draft for 0.1 self-bootstrap evidence.

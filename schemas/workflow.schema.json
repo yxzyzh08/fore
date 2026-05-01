@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/workflow.schema.json",
+  "title": "Forge WorkflowSpec",
+  "type": "object",
+  "required": [
+    "id",
+    "mode",
+    "start_node",
+    "actors",
+    "nodes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "task_workflow",
+        "service_workflow"
+      ]
+    },
+    "start_node": {
+      "type": "string"
+    },
+    "standby_node": {
+      "type": "string"
+    },
+    "end_nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "triggers": {
+      "type": "object"
+    },
+    "actors": {
+      "type": "object"
+    },
+    "nodes": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

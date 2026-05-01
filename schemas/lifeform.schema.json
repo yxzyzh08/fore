@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/lifeform.schema.json",
+  "title": "Forge LifeformSpec",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "type",
+    "charter",
+    "workflow_spec",
+    "runtime_targets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "charter": {
+      "type": "object"
+    },
+    "workflow_spec": {
+      "type": "object"
+    },
+    "task_contract_policy": {
+      "type": "object"
+    },
+    "tool_policy": {
+      "type": "object"
+    },
+    "skill_policy": {
+      "type": "object"
+    },
+    "context_policy": {
+      "type": "object"
+    },
+    "learning_policy": {
+      "type": "object"
+    },
+    "evolution_policy": {
+      "type": "object"
+    },
+    "runtime_targets": {
+      "type": "object"
+    },
+    "evaluation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

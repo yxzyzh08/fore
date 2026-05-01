@@ -1,0 +1,8 @@
+id: forge
+name: Forge Repository
+lifeform_id: research-dev
+workspace_type: software_repo
+root: /home/cgs/github_projects/forge
+context_pack: context-pack.yaml
+documentation_profile: software-project-default
+status: bootstrap

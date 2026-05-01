@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/context-pack.schema.json",
+  "title": "Forge ContextPack",
+  "type": "object",
+  "required": [
+    "id",
+    "workspace_id",
+    "lifeform_id",
+    "version",
+    "workspace_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "lifeform_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "workspace_type": {
+      "type": "string"
+    },
+    "source_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generated_targets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "documentation_profile": {
+      "type": "string"
+    },
+    "memory_scope": {
+      "type": "string"
+    },
+    "drift_detection": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+id: approval-2026-04-30-research-dev-draft
+related_session_id: design-session-2026-04-30-research-dev-bootstrap
+asset_ref: lifeforms/research-dev/lifeform.yaml
+change_type: create
+proposed_change: Create the initial research-dev LifeformSpec and attach it to the Forge workspace for 0.1 self-bootstrap.
+proposer: factory_architect
+approver: human
+status: approved
+proposed_at: "2026-04-30T00:00:00Z"
+decided_at: "2026-04-30T00:00:00Z"
+rationale: The draft captures the Forge 0.1 bootstrap path and keeps Runtime / Executor boundaries clear.
+evidence_refs:
+  - docs/releases/0.1/scope/requirements.md
+  - docs/concepts/lifeform-design-session.md
+  - examples/design-sessions/research-dev-bootstrap/session.yaml

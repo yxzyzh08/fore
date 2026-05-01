@@ -1,0 +1,35 @@
+$ python3 scripts/validate_scaffold.py
+Forge scaffold validation passed.
+Checked 78 expected files and JSON schema syntax.
+
+$ python3 -m unittest tests.test_canonical_validation -v
+test_cli_validate_command_passes (tests.test_canonical_validation.CanonicalValidationTests.test_cli_validate_command_passes) ... ok
+test_cli_validate_command_writes_failures_to_stderr (tests.test_canonical_validation.CanonicalValidationTests.test_cli_validate_command_writes_failures_to_stderr) ... ok
+test_end_nodes_must_not_duplicate_node_ids (tests.test_canonical_validation.CanonicalValidationTests.test_end_nodes_must_not_duplicate_node_ids) ... ok
+test_missing_lifeform_returns_structured_error (tests.test_canonical_validation.CanonicalValidationTests.test_missing_lifeform_returns_structured_error) ... ok
+test_next_target_can_reference_end_node (tests.test_canonical_validation.CanonicalValidationTests.test_next_target_can_reference_end_node) ... ok
+test_research_dev_assets_pass_validation (tests.test_canonical_validation.CanonicalValidationTests.test_research_dev_assets_pass_validation) ... ok
+test_service_workflow_standby_node_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_service_workflow_standby_node_must_exist) ... ok
+test_service_workflow_trigger_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_service_workflow_trigger_target_must_exist) ... ok
+test_task_workflow_must_define_end_nodes (tests.test_canonical_validation.CanonicalValidationTests.test_task_workflow_must_define_end_nodes) ... ok
+test_workflow_next_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_next_target_must_exist) ... ok
+test_workflow_node_actor_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_node_actor_must_exist) ... ok
+test_workflow_rule_then_target_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_rule_then_target_must_exist) ... ok
+test_workflow_start_node_must_exist (tests.test_canonical_validation.CanonicalValidationTests.test_workflow_start_node_must_exist) ... ok
+test_workspace_context_pack_declared_path_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_declared_path_must_match) ... ok
+test_workspace_context_pack_lifeform_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_lifeform_link_must_match) ... ok
+test_workspace_context_pack_path_allows_dot_relative_notation (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_path_allows_dot_relative_notation) ... ok
+test_workspace_context_pack_workspace_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_context_pack_workspace_link_must_match) ... ok
+test_workspace_lifeform_link_must_match (tests.test_canonical_validation.CanonicalValidationTests.test_workspace_lifeform_link_must_match) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.240s
+
+OK
+
+$ python3 -m forge validate research-dev --workspace forge
+Canonical asset validation passed.
+
+$ python3 -m forge validate missing-lifeform --workspace forge
+Canonical asset validation failed:
+- lifeforms/missing-lifeform/lifeform.yaml: file: missing canonical asset
