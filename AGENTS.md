@@ -40,10 +40,10 @@ Forge 当前处于自举阶段。本仓库既是 Forge 产品定义项目，也�
 2. Inspect：先检查现有文件，避免覆盖用户或前序工作。
 3. Execute：只实现当前 Task Contract 范围内的最小必要变更。
 4. Self-Verify：运行确定性验证，检查结构、术语、Schema、脚本或引用。
-5. Independent Review：每个完成的 Forge 任务在交付前都应运行 Claude Code read-only review；优先 Opus / Opus 4.7、`effort=max`。如果不可行，必须在 `progress-history.md` 记录原因。
-6. Disposition：把 review prompt、report、disposition 保存到 `docs/reviews/`；采纳项要回写到对应 requirements / acceptance / evidence / docs。
+5. Review Decision：按项目本地 workflow skill / release 风险判断是否需要 Independent Review；`lifeforms/software-rd/skills/project-workflow.md` 当前采用 `risk_based_review`。release gate、canonical schema、LifeformSpec、SkillSpec、ContextPack、Runtime Adapter、Runtime Session manager、高风险代码、安全/凭据/外部发布或破坏性变更应运行 read-only review；低风险文档或局部变更可记录 skipped reason。
+6. Independent Review / Disposition：需要 review 时，优先 Claude Code read-only（Opus / Opus 4.7、`effort=max`）或等价 fresh-context reviewer；把 review prompt、report、disposition 保存到 `docs/reviews/`。如果不可行，必须在 `progress-history.md` 和 disposition / delivery 中记录原因。采纳项要回写到对应 requirements / acceptance / evidence / docs。
 7. Progress：任务完成前必须更新 `progress.md`，并向 `progress-history.md` 追加一条历史记录。
-8. Deliver：总结变更文件、验证结果、review 结论和下一步。
+8. Deliver：总结变更文件、验证结果、review decision / review 结论和下一步。
 9. Reflect：只有当长期资产确需变化时，提出 proposal；不要无审批固化长期模板。
 
 ## Progress & Status
@@ -53,7 +53,7 @@ Forge 当前处于自举阶段。本仓库既是 Forge 产品定义项目，也�
 - `progress.md` 是项目整体状态 dashboard，也是每次会话的必读上下文。
 - `progress-history.md` 是 append-only 时间线，只追加历史，不承担当前状态 dashboard 职责。
 - 如果只是回答问题、没有修改仓库文件，可以不更新进度文件；一旦创建、修改、移动或删除文件，就必须更新。
-- 如果本次任务包含 Claude Code review，进度文件必须在 review 和 disposition 完成后反映最终结果。
+- 如果本次任务按 project workflow skill / 风险判断需要 Independent Review，进度文件必须在 review 和 disposition 完成后反映最终结果；如果跳过 review，进度文件或交付说明必须记录 skipped reason。
 
 ### `progress.md` Format
 

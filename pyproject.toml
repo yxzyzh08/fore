@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge-control-plane"
+version = "0.4.0"
+description = "Forge AI lifeform control plane prototype"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema",
+  "PyYAML",
+]
+
+[tool.setuptools]
+packages = ["forge"]

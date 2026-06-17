@@ -2,13 +2,13 @@
 
 `docs/releases/` 保存 Forge 每个产品版本的发布文档包。这里的版本是产品版本，例如 `0.1`、`0.2`、`0.3`，不是一次临时迭代的名称。
 
-发布文档包回答：这个版本为什么发布、包含什么变化、如何验收、哪些长期事实需要回写到 canonical docs、哪些事项留给下一个版本。
+发布文档包回答：这个版本为什么发布、包含什么变化、如何验收、哪些长期事实需要回写到 canonical docs、哪些事项留给下一个版本。当前最新 draft 是 `docs/releases/0.4/`。
 
 ## Directory Pattern
 
 ```text
 docs/releases/
-  0.1/
+  0.4/
     README.md
     brief.md
     scope/
@@ -17,17 +17,17 @@ docs/releases/
       non-goals.md
       open-questions.md
     tracks/
-      01-schema-and-validation/
+      01-runtime-session-manager/
         brief.md
         tasks.md
         acceptance.md
         notes.md
-      02-hermes-adapter/
+      02-project-workflow-skill/
         brief.md
         tasks.md
         acceptance.md
         notes.md
-      03-doc-lifecycle/
+      03-session-evidence-and-runbook/
         brief.md
         tasks.md
         acceptance.md
@@ -40,6 +40,8 @@ docs/releases/
       carryover.md
       release-notes-draft.md
 ```
+
+已发布的历史版本目录包括 `0.1`、`0.2`、`0.3`；新版本继续使用裸版本号目录，例如 `0.4`。
 
 ## Relationship to Other Docs
 
